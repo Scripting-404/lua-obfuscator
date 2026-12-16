@@ -27,7 +27,7 @@ jobs:
         run: |
           SDKM=$(find "${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}/cmdline-tools" -name sdkmanager -type f | head -n 1)
           yes | "$SDKM" --licenses > /dev/null || true
-          "$SDKM" "ndk;26.3.11579264" "platforms;android-34" "build-tools;34.0.0"
+          "$SDKM" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Set up Rust toolchain with Android targets
         uses: dtolnay/rust-toolchain@stable
@@ -43,12 +43,7 @@ jobs:
       - name: Compile Rust engine (.so) for Android ABIs
         working-directory: rust-engine
         run: |
-          cargo ndk \
-            -t arm64-v8a \
-            -t armeabi-v7a \
-            -t x86_64 \
-            -o ../android/app/src/main/jniLibs \
-            build --release
+          cargo ndk             -t arm64-v8a             -t armeabi-v7a             -t x86_64             -o ../android/app/src/main/jniLibs             build --release
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -59,7 +54,7 @@ jobs:
         working-directory: android
         run: gradle assembleDebug --no-daemon
 
-      - name: Build Release APK (unsigned)
+      - name: Build Release APK (signed)
         working-directory: android
         run: gradle assembleRelease --no-daemon
 
@@ -69,7 +64,7 @@ jobs:
           name: scripting404-obfuscator-apk
           path: |
             android/app/build/outputs/apk/debug/app-debug.apk
-            android/app/build/outputs/apk/release/app-release-unsigned.apk
+            android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Create GitHub Release (on tag push)
@@ -78,6 +73,6 @@ jobs:
         with:
           files: |
             android/app/build/outputs/apk/debug/app-debug.apk
-            android/app/build/outputs/apk/release/app-release-unsigned.apk
+            android/app/build/outputs/apk/release/app-release.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
