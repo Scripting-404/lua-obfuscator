@@ -970,7 +970,7 @@ fn unescape_lua_bytes(escaped: &str) -> Vec<u8> {
     let mut out = Vec::with_capacity(b.len());
     let mut i = 0;
     while i < b.len() {
-        if b[i] == b'\' && i + 1 < b.len() {
+        if b[i] == b'\\' && i + 1 < b.len() {
             if b[i + 1].is_ascii_digit() {
                 let mut val: u16 = 0;
                 let mut digits = 0;
