@@ -1,0 +1,9 @@
+package com.scripting404.obfuscator
+
+object RustEngine {
+    init {
+        System.loadLibrary("rust_engine")
+    }
+
+    external fun obfuscate(source: String, level: String, verify: Boolean): String
+}
