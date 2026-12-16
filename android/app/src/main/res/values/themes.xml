@@ -1,7 +1,9 @@
 <resources>
     <style name="Theme.Scripting404" parent="Theme.AppCompat.DayNight.NoActionBar">
-        <item name="android:statusBarColor">#06090D</item>
-        <item name="android:navigationBarColor">#06090D</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowBackground">#06090D</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
     </style>
 </resources>

@@ -419,7 +419,6 @@ fn encode_binary_tokens(data: &[u8], token_zero: u8, token_one: u8) -> Vec<u8> {
     out
 }
 
-#[cfg(test)]
 fn decode_binary_tokens(tokens: &[u8], token_zero: u8, token_one: u8) -> Result<Vec<u8>, String> {
     if tokens.len() % 8 != 0 {
         return Err("Token payload is not byte aligned.".to_string());
@@ -846,6 +845,333 @@ pub fn obfuscate_lua(source: &str, level_str: &str, verify: bool) -> Result<Stri
     Ok(out)
 }
 
+
+// ═════════════════════════════════════════════════════════════════════════════
+// DEOBFUSCATOR (Scripting 404 v4.2 + Lua escape unwrapper)
+// ═════════════════════════════════════════════════════════════════════════════
+
+struct ExprParser<'a> {
+    bytes: &'a [u8],
+    pos: usize,
+}
+
+impl<'a> ExprParser<'a> {
+    fn new(input: &'a str) -> Self {
+        Self {
+            bytes: input.as_bytes(),
+            pos: 0,
+        }
+    }
+
+    fn skip_ws(&mut self) {
+        while self.pos < self.bytes.len() && self.bytes[self.pos].is_ascii_whitespace() {
+            self.pos += 1;
+        }
+    }
+
+    fn parse_expr(&mut self) -> Option<i64> {
+        let mut lhs = self.parse_term()?;
+        loop {
+            self.skip_ws();
+            if self.pos >= self.bytes.len() {
+                break;
+            }
+            match self.bytes[self.pos] {
+                b'+' => {
+                    self.pos += 1;
+                    lhs = lhs.checked_add(self.parse_term()?)?;
+                }
+                b'-' => {
+                    self.pos += 1;
+                    lhs = lhs.checked_sub(self.parse_term()?)?;
+                }
+                _ => break,
+            }
+        }
+        Some(lhs)
+    }
+
+    fn parse_term(&mut self) -> Option<i64> {
+        let mut lhs = self.parse_factor()?;
+        loop {
+            self.skip_ws();
+            if self.pos >= self.bytes.len() {
+                break;
+            }
+            match self.bytes[self.pos] {
+                b'*' => {
+                    self.pos += 1;
+                    lhs = lhs.checked_mul(self.parse_factor()?)?;
+                }
+                b'/' => {
+                    self.pos += 1;
+                    let rhs = self.parse_factor()?;
+                    if rhs == 0 {
+                        return None;
+                    }
+                    lhs = lhs.checked_div(rhs)?;
+                }
+                _ => break,
+            }
+        }
+        Some(lhs)
+    }
+
+    fn parse_factor(&mut self) -> Option<i64> {
+        self.skip_ws();
+        if self.pos >= self.bytes.len() {
+            return None;
+        }
+        if self.bytes[self.pos] == b'-' {
+            self.pos += 1;
+            return self.parse_factor()?.checked_neg();
+        }
+        if self.bytes[self.pos] == b'+' {
+            self.pos += 1;
+            return self.parse_factor();
+        }
+        if self.bytes[self.pos] == b'(' {
+            self.pos += 1;
+            let val = self.parse_expr()?;
+            self.skip_ws();
+            if self.pos < self.bytes.len() && self.bytes[self.pos] == b')' {
+                self.pos += 1;
+                return Some(val);
+            }
+            return None;
+        }
+        let start = self.pos;
+        while self.pos < self.bytes.len() && self.bytes[self.pos].is_ascii_digit() {
+            self.pos += 1;
+        }
+        if start == self.pos {
+            return None;
+        }
+        std::str::from_utf8(&self.bytes[start..self.pos])
+            .ok()?
+            .parse::<i64>()
+            .ok()
+    }
+}
+
+fn eval_lua_arith(expr: &str) -> Option<i64> {
+    let mut p = ExprParser::new(expr);
+    let val = p.parse_expr()?;
+    p.skip_ws();
+    if p.pos == p.bytes.len() {
+        Some(val)
+    } else {
+        None
+    }
+}
+
+fn unescape_lua_bytes(escaped: &str) -> Vec<u8> {
+    let b = escaped.as_bytes();
+    let mut out = Vec::with_capacity(b.len());
+    let mut i = 0;
+    while i < b.len() {
+        if b[i] == b'\' && i + 1 < b.len() {
+            if b[i + 1].is_ascii_digit() {
+                let mut val: u16 = 0;
+                let mut digits = 0;
+                while digits < 3 && i + 1 + digits < b.len() && b[i + 1 + digits].is_ascii_digit() {
+                    val = val * 10 + (b[i + 1 + digits] - b'0') as u16;
+                    digits += 1;
+                }
+                out.push((val & 0xFF) as u8);
+                i += 1 + digits;
+                continue;
+            } else if b[i + 1] == b'x' && i + 3 < b.len() {
+                if let Ok(s) = std::str::from_utf8(&b[i + 2..i + 4]) {
+                    if let Ok(v) = u8::from_str_radix(s, 16) {
+                        out.push(v);
+                        i += 4;
+                        continue;
+                    }
+                }
+            } else {
+                let ch = match b[i + 1] {
+                    b'n' => b'\n',
+                    b'r' => b'\r',
+                    b't' => b'\t',
+                    other => other,
+                };
+                out.push(ch);
+                i += 2;
+                continue;
+            }
+        }
+        out.push(b[i]);
+        i += 1;
+    }
+    out
+}
+
+pub fn deobfuscate_lua(source: &str) -> Result<String, String> {
+    if source.trim().is_empty() {
+        return Err("No Lua source was supplied.".to_string());
+    }
+
+    // Locate end of V_XOR helper: "%256 end"
+    let xor_end_marker = "%256 end";
+    if let Some(xor_pos) = source.find(xor_end_marker) {
+        let mut cursor = xor_pos + xor_end_marker.len();
+        let bytes = source.as_bytes();
+
+        // Parse 52 consecutive `local <ident>=(...)` expressions:
+        // 40 seeds + 10 block_sizes + token_zero + token_one
+        let mut vals = Vec::with_capacity(52);
+        while vals.len() < 52 && cursor < bytes.len() {
+            while cursor < bytes.len() && bytes[cursor].is_ascii_whitespace() {
+                cursor += 1;
+            }
+            if !source[cursor..].starts_with("local ") {
+                break;
+            }
+            cursor += 6;
+            while cursor < bytes.len() && bytes[cursor] != b'=' {
+                cursor += 1;
+            }
+            if cursor >= bytes.len() {
+                break;
+            }
+            cursor += 1; // skip '='
+            let expr_start = cursor;
+            let mut depth = 0i32;
+            while cursor < bytes.len() {
+                match bytes[cursor] {
+                    b'(' => depth += 1,
+                    b')' => {
+                        depth -= 1;
+                        cursor += 1;
+                        if depth == 0 {
+                            break;
+                        }
+                        continue;
+                    }
+                    b' ' | b'\n' | b'\r' | b'\t' if depth == 0 => break,
+                    _ => {}
+                }
+                cursor += 1;
+            }
+            let expr_str = source[expr_start..cursor].trim();
+            if let Some(v) = eval_lua_arith(expr_str) {
+                vals.push(v);
+            } else {
+                break;
+            }
+        }
+
+        if vals.len() == 52 {
+            let mut seeds = [0u32; 40];
+            for i in 0..40 {
+                seeds[i] = (vals[i] & 0xFFFF) as u32;
+            }
+            let mut block_sizes = [0usize; 10];
+            for i in 0..10 {
+                block_sizes[i] = vals[40 + i].max(1) as usize;
+            }
+            let token_zero = (vals[50] & 0xFF) as u8;
+            let token_one = (vals[51] & 0xFF) as u8;
+
+            // Find V_PARTS={}
+            if let Some(parts_decl) = source.find("={}") {
+                // Find the last `local <v_parts>={}` before `="\`
+                let search_area = &source[cursor..];
+                if let Some(first_elem) = search_area.find("]=\"") {
+                    // Extract all `<v_parts>[<idx>]="<str>"`
+                    let mut p = first_elem;
+                    // Walk back to find '['
+                    while p > 0 && search_area.as_bytes()[p] != b'[' {
+                        p -= 1;
+                    }
+                    // Walk back to find variable name start
+                    let mut name_start = p;
+                    while name_start > 0
+                        && (search_area.as_bytes()[name_start - 1].is_ascii_alphanumeric()
+                            || search_area.as_bytes()[name_start - 1] == b'_')
+                    {
+                        name_start -= 1;
+                    }
+                    let parts_var = &search_area[name_start..p];
+                    let prefix = format!("{parts_var}[");
+                    let mut frags: Vec<(usize, Vec<u8>)> = Vec::new();
+                    let mut scan = name_start;
+                    while let Some(rel) = search_area[scan..].find(&prefix) {
+                        let idx_start = scan + rel + prefix.len();
+                        let Some(rb) = search_area[idx_start..].find("]=\"") else {
+                            break;
+                        };
+                        let idx_str = &search_area[idx_start..idx_start + rb];
+                        let Ok(idx) = idx_str.parse::<usize>() else {
+                            break;
+                        };
+                        let str_start = idx_start + rb + 3;
+                        let Some(str_end_rel) = search_area[str_start..].find('"') else {
+                            break;
+                        };
+                        let escaped = &search_area[str_start..str_start + str_end_rel];
+                        frags.push((idx, unescape_lua_bytes(escaped)));
+                        scan = str_start + str_end_rel + 1;
+                    }
+
+                    if !frags.is_empty() {
+                        frags.sort_by_key(|(idx, _)| *idx);
+                        let total_len: usize = frags.iter().map(|(_, v)| v.len()).sum();
+                        let mut token_payload = Vec::with_capacity(total_len);
+                        for (_, frag) in frags {
+                            token_payload.extend_from_slice(&frag);
+                        }
+                        let encrypted10 = decode_binary_tokens(&token_payload, token_zero, token_one)?;
+                        let mut buf = encrypted10;
+                        for layer in (0..10).rev() {
+                            let s = &seeds[layer * 4..layer * 4 + 4];
+                            buf = decrypt_round(&buf, s[0], s[1], s[2], s[3], block_sizes[layer]);
+                        }
+                        return String::from_utf8(buf)
+                            .map_err(|e| format!("Decoded payload is not valid UTF-8: {e}"));
+                    }
+                }
+                let _ = parts_decl;
+            }
+        }
+    }
+
+    // Fallback: if the user pasted a string-escaped Lua snippet (e.g. \072\101\108\108\111)
+    if source.contains('\\') {
+        let unescaped = unescape_lua_bytes(source);
+        if let Ok(txt) = String::from_utf8(unescaped) {
+            if txt != source {
+                return Ok(txt);
+            }
+        }
+    }
+
+    Err("Format tidak dikenali sebagai payload Scripting 404 v4.2 atau string Lua ter-escape.".to_string())
+}
+
+#[no_mangle]
+pub extern "system" fn Java_com_scripting404_obfuscator_RustEngine_deobfuscate<'local>(
+    mut env: JNIEnv<'local>,
+    _class: JClass<'local>,
+    source: JString<'local>,
+) -> jstring {
+    let src_str: String = match env.get_string(&source) {
+        Ok(s) => s.into(),
+        Err(e) => return make_error_jstring(&mut env, &format!("JNI source error: {e}")),
+    };
+
+    match deobfuscate_lua(&src_str) {
+        Ok(result) => {
+            let payload = format!("OK:{result}");
+            env.new_string(payload)
+                .map(|s| s.into_raw())
+                .unwrap_or(std::ptr::null_mut())
+        }
+        Err(err) => make_error_jstring(&mut env, &err),
+    }
+}
+
 #[no_mangle]
 pub extern "system" fn Java_com_scripting404_obfuscator_RustEngine_obfuscate<'local>(
     mut env: JNIEnv<'local>,
@@ -908,6 +1234,16 @@ mod tests {
             let res = obfuscate_lua(sample, lvl, true).expect("obfuscate failed");
             assert!(res.starts_with("-- This file was protected using Scripting 404 Obfuscator v4.2"));
             assert!(res.contains("return(function(...)"));
+        }
+    }
+
+    #[test]
+    fn test_obfuscate_then_deobfuscate() {
+        let sample = "-- Title: AutoFarm\nlocal a = 10\nprint('hello', a)";
+        for lvl in ["light", "medium", "hard"] {
+            let obf = obfuscate_lua(sample, lvl, false).expect("obfuscate failed");
+            let deobf = deobfuscate_lua(&obf).expect("deobfuscate failed");
+            assert_eq!(deobf, sample);
         }
     }
 }
