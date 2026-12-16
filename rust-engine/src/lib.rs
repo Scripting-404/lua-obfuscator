@@ -650,9 +650,9 @@ pub fn obfuscate_lua(source: &str, level_str: &str, verify: bool) -> Result<Stri
         num_expr(&mut rng, guard_value)
     );
 
-    let v_fenv = n();
-    let v_facc = n();
-    let v_ftmp = n();
+    let v_fenv = unique_name(&mut rng, &mut used);
+    let v_facc = unique_name(&mut rng, &mut used);
+    let v_ftmp = unique_name(&mut rng, &mut used);
 
     let decoy_count = rng.usize(profile.decoys.0..=profile.decoys.1);
     let mut expected_acc: i64 = 0;
@@ -678,15 +678,16 @@ pub fn obfuscate_lua(source: &str, level_str: &str, verify: bool) -> Result<Stri
         num_expr(&mut rng, expected_acc % 1000003)
     );
 
-    let v_getfenv = n();
-    let v_envprobe = n();
-    let v_envsink = n();
-    let v_envseed = n();
+    let v_getfenv = unique_name(&mut rng, &mut used);
+    let v_envprobe = unique_name(&mut rng, &mut used);
+    let v_envsink = unique_name(&mut rng, &mut used);
+    let v_envseed = unique_name(&mut rng, &mut used);
 
+    let env_seed_val = rng.i64(1..=65535);
     let _ = write!(
         out,
         " local {v_getfenv}=getfenv local {v_envsink}=0 local {v_envseed}={} local {v_envprobe}={{}}",
-        num_expr(&mut rng, rng.i64(1..=65535))
+        num_expr(&mut rng, env_seed_val)
     );
 
     let fake_env_calls = rng.usize(profile.env_probes.0..=profile.env_probes.1);
@@ -705,7 +706,7 @@ pub fn obfuscate_lua(source: &str, level_str: &str, verify: bool) -> Result<Stri
     }
     let _ = write!(out, " {v_envsink}=({v_envsink}+{v_envseed}*0)%65536");
 
-    let v_tamper = n();
+    let v_tamper = unique_name(&mut rng, &mut used);
     let _ = write!(
         out,
         " local {v_tamper}=false \
