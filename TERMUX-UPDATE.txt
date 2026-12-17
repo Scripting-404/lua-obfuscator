@@ -1,0 +1,16 @@
+# Update the repository from Termux
+
+1. Extract the downloaded source ZIP.
+2. Copy/replace the `android/app/src/main/assets/index.html` file in your cloned repository with the same path from this ZIP. Also copy `ENGINE-DETECTION-README.md` to the repository root.
+3. From the repository directory run:
+
+   git add android/app/src/main/assets/index.html ENGINE-DETECTION-README.md
+   git commit -m "Add Lua engine auto detection and manual selection"
+   git push origin main
+
+4. GitHub Actions will build the APK. Download the APK from the successful workflow's Artifacts section. To publish a Release, push a new version tag only after confirming the workflow has `contents: write` permission:
+
+   git tag v4.5.1
+   git push origin v4.5.1
+
+Do not reuse a tag that already exists.

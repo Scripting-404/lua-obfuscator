@@ -808,17 +808,31 @@
           <span class="badge accent">Workspace</span>
         </div>
         <div style="font-size:12px;color:var(--text-muted);line-height:1.6;margin-bottom:10px;">
-          Deobfuscate Lua source using the engine currently embedded in this APK. External engines from dex_files.zip need their runtime/backend ported before they can run here.
+          Detect the likely Lua obfuscator, inspect confidence and choose an engine. Detection is static and never executes the input script.
         </div>
-        <div class="field-label">ENGINE</div>
+        <div class="field-label">ENGINE MODE</div>
         <select class="input" id="dexLuaEngine">
-          <option value="rust">Built-in Rust JNI — available</option>
-          <option value="external" disabled>External engine pack — not integrated into APK</option>
+          <option value="auto">Auto Detect &amp; Select</option>
+          <option value="rust">Scripting404 Rust JNI — integrated</option>
+          <option value="luraph">Luraph (catalogued · runtime unavailable)</option>
+          <option value="moonsec">MoonSec (catalogued · runtime unavailable)</option>
+          <option value="ironbrew2">IronBrew2 (catalogued · runtime unavailable)</option>
+          <option value="clyde">Clyde (catalogued · runtime unavailable)</option>
+          <option value="luast">LuaSt (catalogued · runtime unavailable)</option>
+          <option value="luaobf">LuaObf / 77fuscator (catalogued · runtime unavailable)</option>
+          <option value="generic">Generic Lua / unknown</option>
         </select>
-        <div class="field-label" style="margin-top:10px;">MODE</div>
+        <div class="row wrap" style="margin-top:9px;">
+          <button class="btn btn-sm" id="dexLuaDetectBtn">Analyze Script</button>
+          <span class="badge accent" id="dexLuaDetectBadge">Not analyzed</span>
+        </div>
+        <div id="dexLuaDetectReport" style="margin-top:9px;padding:10px;border:1px solid var(--border);border-radius:10px;font-size:12px;line-height:1.6;color:var(--text-muted);">
+          Paste or load a script, then tap Analyze Script. The detector reports likely signatures; it cannot guarantee the exact obfuscator or version.
+        </div>
+        <div class="field-label" style="margin-top:10px;">PROCESSING MODE</div>
         <select class="input" id="dexLuaMode">
-          <option value="auto">Automatic / built-in deobfuscation</option>
-          <option value="external" disabled>Engine-specific modes — require external runtime</option>
+          <option value="auto">Automatic (use integrated compatible engine only)</option>
+          <option value="manual">Manual engine selection</option>
         </select>
         <div class="row wrap" style="margin-top:10px;">
           <label class="btn btn-primary" for="dexLuaFile" style="flex:1;text-align:center;">
@@ -1658,6 +1672,46 @@
     const runBtn = document.getElementById('dexLuaRunBtn');
     let outputName = 'deobfuscated.lua';
     let startedAt = 0;
+    let lastDetection = null;
+
+    const engineNames = {
+      rust: 'Scripting404 Rust JNI', luraph: 'Luraph', moonsec: 'MoonSec',
+      ironbrew2: 'IronBrew2', clyde: 'Clyde', luast: 'LuaSt',
+      luaobf: 'LuaObf / 77fuscator', generic: 'Generic / unknown'
+    };
+
+    function detectLuaEngine(source) {
+      const s = String(source || '');
+      const lower = s.toLowerCase();
+      const tests = [
+        { id:'rust', name:'Scripting404 v4.2 format', score: (s.includes('%256 end') ? 55 : 0) + ((s.match(/\blocal\s+[A-Za-z_][A-Za-z0-9_]*\s*=\s*\(/g) || []).length >= 52 ? 40 : 0), reason:'Known marker and seed layout used by the built-in Rust decoder.' },
+        { id:'luraph', name:'Luraph family', score: (/(\bluraph\b|\bluraph\s+obfuscator\b|\blpH\b)/i.test(s) ? 65 : 0) + (/(\bbit32\.|\bgetfenv\s*\(|\bsetfenv\s*\()/i.test(s) ? 12 : 0) + ((s.match(/\bwhile\s+true\s+do\b/g) || []).length ? 10 : 0), reason:'Luraph-like runtime or VM markers; version cannot be inferred reliably from these markers alone.' },
+        { id:'moonsec', name:'MoonSec family', score: (/(\bmoonsec\b|moon\s*sec)/i.test(s) ? 75 : 0) + (/(\bgetfenv\s*\(|\bstring\.char\s*\()/i.test(s) ? 8 : 0), reason:'MoonSec label or supporting runtime patterns detected.' },
+        { id:'ironbrew2', name:'IronBrew2 / VM style', score: (/(\bironbrew\b|\bironbrew2\b)/i.test(s) ? 80 : 0) + (/(\bpcall\s*\(\s*function|\bwhile\s+true\s+do\b)/i.test(s) ? 8 : 0), reason:'IronBrew label or VM-style control flow detected.' },
+        { id:'clyde', name:'Clyde family', score: (/(\bclyde\b|\bclyde_static_deob\b)/i.test(s) ? 80 : 0) + (/(\bdebug\.getinfo\b|\bstring\.dump\b)/i.test(s) ? 5 : 0), reason:'Clyde marker or supporting bytecode/runtime patterns detected.' },
+        { id:'luast', name:'LuaSt family', score: (/(\bluast\b|\bluastdeob\b)/i.test(s) ? 80 : 0) + (/(\bloadstring\s*\(|\bstring\.dump\s*\()/i.test(s) ? 8 : 0), reason:'LuaSt marker or related loader patterns detected.' },
+        { id:'luaobf', name:'LuaObf / 77fuscator', score: (/(\b77fuscator\b|\bluaobf\b)/i.test(s) ? 80 : 0) + (/(\btable\.concat\s*\(|\bstring\.char\s*\()/i.test(s) ? 5 : 0), reason:'LuaObf/77fuscator marker or supporting string reconstruction pattern detected.' }
+      ];
+      tests.forEach(t => t.score = Math.min(99, t.score));
+      tests.sort((a,b) => b.score-a.score);
+      const top = tests[0];
+      if (!s.trim()) return {id:'generic',name:'No input',confidence:0,reason:'Load Lua source first.'};
+      if (top.score < 25) return {id:'generic',name:'Unknown / generic Lua',confidence:Math.max(15,top.score),reason:'No strong known signature found. The source may be custom, renamed, packed, or unsupported.'};
+      return {id:top.id,name:top.name,confidence:top.score,reason:top.reason};
+    }
+
+    function runDetection(allowAutoSelect) {
+      const d = detectLuaEngine(input.value);
+      lastDetection = d;
+      const badge = document.getElementById('dexLuaDetectBadge');
+      const report = document.getElementById('dexLuaDetectReport');
+      badge.textContent = d.confidence + '% match';
+      report.textContent = 'Likely type: ' + d.name + ' • Confidence: ' + d.confidence + '%\n' + d.reason + (d.id === 'rust' ? '\nCompatible integrated engine: Rust JNI.' : '\nRecommended engine: ' + (engineNames[d.id] || engineNames.generic) + '. This engine is catalogued but not executable in the current APK.');
+      if (allowAutoSelect && document.getElementById('dexLuaEngine').value === 'auto') {
+        // Keep Auto selected; the run handler routes only verified supported formats.
+      }
+      return d;
+    }
 
     function renderInput() {
       const value = input.value || '';
@@ -1668,8 +1722,17 @@
       document.getElementById('dexLuaInputLines').textContent = (value ? value.split('\n').length : 0) + ' lines';
       document.getElementById('dexLuaFileBadge').textContent = value ? 'Input loaded' : 'No file selected';
     }
-    input.addEventListener('input', renderInput);
+    input.addEventListener('input', () => { renderInput(); runDetection(false); });
     input.addEventListener('scroll', renderInput);
+    document.getElementById('dexLuaDetectBtn').addEventListener('click', () => {
+      const d = runDetection(false);
+      showToast('Detected: ' + d.name + ' (' + d.confidence + '%)', d.id === 'rust' ? 'ok' : 'err');
+    });
+    document.getElementById('dexLuaEngine').addEventListener('change', () => {
+      const mode = document.getElementById('dexLuaMode');
+      mode.value = document.getElementById('dexLuaEngine').value === 'auto' ? 'auto' : 'manual';
+      if (input.value.trim()) runDetection(false);
+    });
 
     fileInput.addEventListener('change', async () => {
       const file = fileInput.files && fileInput.files[0];
@@ -1683,6 +1746,7 @@
       outputName = file.name.replace(/\.(lua|txt)$/i, '') + '-deobfuscated.lua';
       document.getElementById('dexLuaFileBadge').textContent = file.name + ' • ' + fmtBytes(file.size);
       renderInput();
+      runDetection(false);
       showToast('Loaded ' + file.name);
     });
 
@@ -1700,6 +1764,7 @@
         input.value = result.source || '';
         outputName = 'raw-link-deobfuscated.lua';
         renderInput();
+        runDetection(false);
         showToast('Fetched ' + fmtBytes(new Blob([input.value]).size));
       } catch (error) {
         showToast(error.message || 'Could not fetch raw link', 'err');
@@ -1721,6 +1786,7 @@
     document.getElementById('dexLuaLoadDashBtn').addEventListener('click', () => {
       input.value = sourceEditor.value || '';
       renderInput();
+      runDetection(false);
       showToast('Dashboard input loaded');
     });
 
@@ -1756,12 +1822,23 @@
     runBtn.addEventListener('click', async () => {
       const source = input.value;
       if (!source.trim()) return showToast('Paste or load Lua source first', 'err');
-      if (document.getElementById('dexLuaEngine').value !== 'rust') {
-        return showToast('Selected engine is not integrated', 'err');
+      const requestedEngine = document.getElementById('dexLuaEngine').value;
+      const detected = runDetection(false);
+      const selectedEngine = requestedEngine === 'auto' ? detected.id : requestedEngine;
+      if (selectedEngine !== 'rust') {
+        const engineLabel = engineNames[selectedEngine] || engineNames.generic;
+        document.getElementById('dexLuaStatus').textContent = 'Engine unavailable';
+        document.getElementById('dexLuaElapsed').textContent = engineLabel + ' requires its runtime adapter';
+        return showToast(engineLabel + ' is not integrated in this APK. No output was generated.', 'err');
+      }
+      if (detected.id !== 'rust' && requestedEngine === 'auto') {
+        document.getElementById('dexLuaStatus').textContent = 'No compatible engine';
+        document.getElementById('dexLuaElapsed').textContent = 'Detected ' + detected.name + '; built-in Rust supports Scripting404 v4.2 payloads only';
+        return showToast('Detected ' + detected.name + ', but its engine is not integrated yet.', 'err');
       }
       runBtn.disabled = true;
       document.getElementById('dexLuaStatus').textContent = 'Running';
-      document.getElementById('dexLuaElapsed').textContent = 'Processing with Rust JNI...';
+      document.getElementById('dexLuaElapsed').textContent = 'Processing with Scripting404 Rust JNI...';
       output.value = '';
       renderOutput();
       startedAt = performance.now();
@@ -1772,7 +1849,7 @@
         outputHL.innerHTML = highlightLuaFast(output.value, 18000) + '\n';
         const elapsed = ((performance.now() - startedAt) / 1000).toFixed(2);
         document.getElementById('dexLuaStatus').textContent = output.value ? 'Complete' : 'No output';
-        document.getElementById('dexLuaElapsed').textContent = elapsed + 's • Built-in Rust JNI';
+        document.getElementById('dexLuaElapsed').textContent = elapsed + 's • Scripting404 Rust JNI';
         renderOutput();
         showToast(output.value ? 'Deobfuscation complete' : 'Engine returned empty output', output.value ? 'ok' : 'err');
       } catch (error) {
@@ -1804,6 +1881,7 @@
     });
     renderInput();
     renderOutput();
+    runDetection(false);
   })();
 
   // ===== Files Tab & Deobfuscator =====
