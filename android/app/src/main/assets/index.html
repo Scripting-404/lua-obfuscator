@@ -777,37 +777,100 @@
       </div>
     </section>
 
-    <!-- TAB: DEX DEOBFUSCATOR / INSPECTOR -->
+    <!-- TAB: LUA DEX DEOBFUSCATOR WORKSPACE -->
     <section id="tab-dex" class="tab-pane">
-      <div class="card">
-        <div class="card-head">
-          <div class="card-title">DEX Deobfuscator</div>
-          <span class="badge accent">Rust Native</span>
+      <div class="mon-grid">
+        <div class="mon-card">
+          <div class="mon-label">INPUT</div>
+          <div class="mon-val" id="dexLuaInputSize">0 B</div>
+          <div class="mon-sub" id="dexLuaInputLines">0 lines</div>
         </div>
-        <div style="font-size:12px;color:var(--text-muted);line-height:1.6;margin-bottom:12px;">
-          Analyze Android Dalvik bytecode (.dex) offline. Extract class descriptors, method names and string constants.
-          This does not reconstruct complete Java/Kotlin source code.
+        <div class="mon-card">
+          <div class="mon-label">ENGINE</div>
+          <div class="mon-val accent" style="font-size:14px;" id="dexLuaEngineStat">Rust JNI</div>
+          <div class="mon-sub">Built-in runtime</div>
         </div>
-        <input type="file" id="dexFileInput" accept=".dex,application/octet-stream" style="display:none" />
-        <div class="row wrap">
-          <button class="btn btn-primary" id="pickDexBtn" style="flex:1;">Select DEX File</button>
-          <span class="badge" id="dexFileBadge">No file selected</span>
+        <div class="mon-card">
+          <div class="mon-label">OUTPUT</div>
+          <div class="mon-val" id="dexLuaOutputSize">0 B</div>
+          <div class="mon-sub">Deobfuscated result</div>
         </div>
-        <div class="row wrap" style="margin-top:10px;">
-          <button class="btn btn-ok" id="analyzeDexBtn" disabled style="flex:1;">Analyze DEX</button>
-          <span class="badge" id="dexStatus">Waiting</span>
+        <div class="mon-card">
+          <div class="mon-label">STATUS</div>
+          <div class="mon-val" style="font-size:14px;" id="dexLuaStatus">Ready</div>
+          <div class="mon-sub" id="dexLuaElapsed">Waiting for input</div>
         </div>
       </div>
+
       <div class="card">
         <div class="card-head">
-          <div class="card-title">Analysis Output</div>
-          <span class="badge accent" id="dexOutputSize">0 B</span>
+          <div class="card-title">Lua DEX Deobfuscator</div>
+          <span class="badge accent">Workspace</span>
         </div>
-        <textarea class="input" id="dexOutput" readonly spellcheck="false"
-          placeholder="DEX analysis results will appear here..." style="min-height:280px;font-family:monospace;white-space:pre;overflow:auto;"></textarea>
+        <div style="font-size:12px;color:var(--text-muted);line-height:1.6;margin-bottom:10px;">
+          Deobfuscate Lua source using the engine currently embedded in this APK. External engines from dex_files.zip need their runtime/backend ported before they can run here.
+        </div>
+        <div class="field-label">ENGINE</div>
+        <select class="input" id="dexLuaEngine">
+          <option value="rust">Built-in Rust JNI — available</option>
+          <option value="external" disabled>External engine pack — not integrated into APK</option>
+        </select>
+        <div class="field-label" style="margin-top:10px;">MODE</div>
+        <select class="input" id="dexLuaMode">
+          <option value="auto">Automatic / built-in deobfuscation</option>
+          <option value="external" disabled>Engine-specific modes — require external runtime</option>
+        </select>
         <div class="row wrap" style="margin-top:10px;">
-          <button class="btn btn-sm" id="copyDexBtn" disabled>Copy Report</button>
-          <button class="btn btn-sm btn-primary" id="saveDexBtn" disabled>Save .txt</button>
+          <label class="btn btn-primary" for="dexLuaFile" style="flex:1;text-align:center;">
+            <span>Choose Lua File</span>
+            <input type="file" id="dexLuaFile" accept=".lua,.txt,text/plain" style="display:none;" />
+          </label>
+          <span class="badge" id="dexLuaFileBadge">No file selected</span>
+        </div>
+        <div class="field-label" style="margin-top:12px;">RAW LINK</div>
+        <div class="row">
+          <input class="input" id="dexLuaRawUrl" type="url" placeholder="https://raw.githubusercontent.com/..." />
+          <button class="btn btn-sm" id="dexLuaFetchBtn">Fetch</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Editor · Input Lua</div>
+          <span class="badge">LUA</span>
+        </div>
+        <div class="code-box" style="height:240px;">
+          <pre class="code-highlight" id="dexLuaInputHighlight" aria-hidden="true"></pre>
+          <textarea class="code-textarea" id="dexLuaInput" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="-- Paste obfuscated Lua source here..."></textarea>
+        </div>
+        <div class="row wrap" style="margin-top:10px;">
+          <button class="btn btn-sm" id="dexLuaClearBtn">Clear</button>
+          <button class="btn btn-sm" id="dexLuaLoadDashBtn">Load Dashboard Input</button>
+          <button class="btn btn-sm" id="dexLuaSaveFileBtn">Save to Files</button>
+          <button class="btn btn-sm btn-primary" id="dexLuaRunBtn" style="flex:1;">Deobfuscate</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Editor · Deobfuscated Output</div>
+          <span class="badge accent" id="dexLuaOutputBadge">0 B</span>
+        </div>
+        <div class="code-box output-box" style="height:240px;">
+          <pre class="code-highlight" id="dexLuaOutputHighlight" aria-hidden="true"></pre>
+          <textarea class="code-textarea plain-mode" id="dexLuaOutput" spellcheck="false" readonly placeholder="Deobfuscated code will appear here..."></textarea>
+        </div>
+        <div class="row wrap" style="margin-top:10px;">
+          <button class="btn btn-sm" id="dexLuaCopyBtn" disabled>Copy Output</button>
+          <button class="btn btn-sm" id="dexLuaSendDashBtn" disabled>Send to Dashboard</button>
+          <button class="btn btn-sm btn-primary" id="dexLuaExportBtn" disabled>Export .lua</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div class="card-title">Engine Pack Status</div><span class="badge warn">Partial integration</span></div>
+        <div style="font-size:12px;color:var(--text-muted);line-height:1.6;">
+          The supplied dex_files.zip contains standalone Node.js/Python deobfuscator projects (including Luraph, MoonSec, IronBrew2 and others). This APK only exposes its existing Rust JNI bridge. Those external engines are shown as unavailable until their dependencies and execution layer are integrated into the Android app; the UI will not pretend they are active.
         </div>
       </div>
     </section>
@@ -1058,7 +1121,7 @@
     </button>
     <button class="nav-btn" data-tab="dex">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
-      <span>DEX</span>
+      <span>Deobf</span>
     </button>
     <button class="nav-btn" data-tab="files">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
@@ -1585,68 +1648,163 @@
     showToast('URL Copied');
   });
 
-  // ===== DEX Deobfuscator / Inspector =====
-  let selectedDexFile = null;
-  let dexReport = '';
-  const dexInput = document.getElementById('dexFileInput');
-  const analyzeDexBtn = document.getElementById('analyzeDexBtn');
-  const dexOutput = document.getElementById('dexOutput');
-  document.getElementById('pickDexBtn').addEventListener('click', () => dexInput.click());
-  dexInput.addEventListener('change', () => {
-    selectedDexFile = dexInput.files && dexInput.files[0] ? dexInput.files[0] : null;
-    document.getElementById('dexFileBadge').textContent = selectedDexFile
-      ? selectedDexFile.name + ' • ' + fmtBytes(selectedDexFile.size) : 'No file selected';
-    analyzeDexBtn.disabled = !selectedDexFile;
-    document.getElementById('dexStatus').textContent = selectedDexFile ? 'Ready' : 'Waiting';
-    dexOutput.value = '';
-    dexReport = '';
-    document.getElementById('copyDexBtn').disabled = true;
-    document.getElementById('saveDexBtn').disabled = true;
-  });
-  analyzeDexBtn.addEventListener('click', async () => {
-    if (!selectedDexFile) return;
-    if (selectedDexFile.size > 64 * 1024 * 1024) return showToast('Maximum DEX size is 64 MB', 'err');
-    analyzeDexBtn.disabled = true;
-    document.getElementById('dexStatus').textContent = 'Reading...';
-    try {
-      const buffer = await selectedDexFile.arrayBuffer();
-      const bytes = new Uint8Array(buffer);
-      let binary = '';
-      const chunk = 0x8000;
-      for (let i = 0; i < bytes.length; i += chunk) {
-        binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
-      }
-      const encoded = btoa(binary);
-      document.getElementById('dexStatus').textContent = 'Rust processing...';
-      const started = performance.now();
-      const result = await callNative('analyzeDexAsync', encoded);
-      if (result.error) throw new Error(result.error);
-      dexReport = result.result || '';
-      dexOutput.value = dexReport;
-      document.getElementById('dexOutputSize').textContent = fmtBytes(new Blob([dexReport]).size);
-      document.getElementById('dexStatus').textContent = 'Done • ' + ((performance.now() - started) / 1000).toFixed(2) + 's';
-      document.getElementById('copyDexBtn').disabled = !dexReport;
-      document.getElementById('saveDexBtn').disabled = !dexReport;
-      showToast('DEX analysis complete');
-    } catch (error) {
-      document.getElementById('dexStatus').textContent = 'Failed';
-      showToast(error.message || 'DEX analysis failed', 'err');
-    } finally {
-      analyzeDexBtn.disabled = !selectedDexFile;
+  // ===== Lua DEX Deobfuscator Workspace =====
+  (() => {
+    const input = document.getElementById('dexLuaInput');
+    const output = document.getElementById('dexLuaOutput');
+    const inputHL = document.getElementById('dexLuaInputHighlight');
+    const outputHL = document.getElementById('dexLuaOutputHighlight');
+    const fileInput = document.getElementById('dexLuaFile');
+    const runBtn = document.getElementById('dexLuaRunBtn');
+    let outputName = 'deobfuscated.lua';
+    let startedAt = 0;
+
+    function renderInput() {
+      const value = input.value || '';
+      inputHL.innerHTML = highlightLuaFast(value, 18000) + '\n';
+      inputHL.scrollTop = input.scrollTop;
+      inputHL.scrollLeft = input.scrollLeft;
+      document.getElementById('dexLuaInputSize').textContent = fmtBytes(new Blob([value]).size);
+      document.getElementById('dexLuaInputLines').textContent = (value ? value.split('\n').length : 0) + ' lines';
+      document.getElementById('dexLuaFileBadge').textContent = value ? 'Input loaded' : 'No file selected';
     }
-  });
-  document.getElementById('copyDexBtn').addEventListener('click', () => {
-    if (!dexReport) return;
-    if (window.AndroidBridge) window.AndroidBridge.copyToClipboard(dexReport);
-    else if (navigator.clipboard) navigator.clipboard.writeText(dexReport);
-    showToast('Report copied');
-  });
-  document.getElementById('saveDexBtn').addEventListener('click', () => {
-    if (!dexReport) return;
-    const base = selectedDexFile ? selectedDexFile.name.replace(/\.dex$/i, '') : 'dex-analysis';
-    if (window.AndroidBridge) window.AndroidBridge.saveTextFile(base + '-analysis.txt', dexReport);
-    else showToast('Save is available in the Android app', 'err');
-  });
+    input.addEventListener('input', renderInput);
+    input.addEventListener('scroll', renderInput);
+
+    fileInput.addEventListener('change', async () => {
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+      if (file.size > 8 * 1024 * 1024) {
+        showToast('Maximum Lua file size is 8 MB', 'err');
+        fileInput.value = '';
+        return;
+      }
+      input.value = await file.text();
+      outputName = file.name.replace(/\.(lua|txt)$/i, '') + '-deobfuscated.lua';
+      document.getElementById('dexLuaFileBadge').textContent = file.name + ' • ' + fmtBytes(file.size);
+      renderInput();
+      showToast('Loaded ' + file.name);
+    });
+
+    document.getElementById('dexLuaFetchBtn').addEventListener('click', async () => {
+      const url = document.getElementById('dexLuaRawUrl').value.trim();
+      if (!url) return showToast('Enter a raw URL first', 'err');
+      if (!/^https:\/\/raw\.githubusercontent\.com\//i.test(url) && !/^https:\/\//i.test(url)) {
+        return showToast('Use a valid HTTPS raw link', 'err');
+      }
+      const btn = document.getElementById('dexLuaFetchBtn');
+      btn.disabled = true;
+      try {
+        const result = await callNative('fetchRawAsync', url);
+        if (result.error) throw new Error(result.error);
+        input.value = result.source || '';
+        outputName = 'raw-link-deobfuscated.lua';
+        renderInput();
+        showToast('Fetched ' + fmtBytes(new Blob([input.value]).size));
+      } catch (error) {
+        showToast(error.message || 'Could not fetch raw link', 'err');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('dexLuaClearBtn').addEventListener('click', () => {
+      input.value = '';
+      output.value = '';
+      outputHL.innerHTML = '';
+      renderInput();
+      renderOutput();
+      document.getElementById('dexLuaStatus').textContent = 'Ready';
+      document.getElementById('dexLuaElapsed').textContent = 'Waiting for input';
+    });
+
+    document.getElementById('dexLuaLoadDashBtn').addEventListener('click', () => {
+      input.value = sourceEditor.value || '';
+      renderInput();
+      showToast('Dashboard input loaded');
+    });
+
+    document.getElementById('dexLuaSaveFileBtn').addEventListener('click', () => {
+      const content = input.value;
+      if (!content.trim()) return showToast('Input is empty', 'err');
+      savedFiles.unshift({
+        id: 'f_' + Date.now(),
+        name: 'dex-input.lua',
+        title: 'DEX Deobfuscator Input',
+        tags: ['Lua', 'Deobfuscator'],
+        level: 'input',
+        size: new Blob([content]).size,
+        createdAt: new Date().toLocaleString(),
+        content
+      });
+      storeSet('s404_files', savedFiles);
+      renderFiles();
+      showToast('Saved to Files Vault');
+    });
+
+    function renderOutput() {
+      const value = output.value || '';
+      outputHL.innerHTML = highlightLuaFast(value, 18000) + '\n';
+      document.getElementById('dexLuaOutputSize').textContent = fmtBytes(new Blob([value]).size);
+      document.getElementById('dexLuaOutputBadge').textContent = fmtBytes(new Blob([value]).size);
+      const ready = !!value;
+      document.getElementById('dexLuaCopyBtn').disabled = !ready;
+      document.getElementById('dexLuaSendDashBtn').disabled = !ready;
+      document.getElementById('dexLuaExportBtn').disabled = !ready;
+    }
+
+    runBtn.addEventListener('click', async () => {
+      const source = input.value;
+      if (!source.trim()) return showToast('Paste or load Lua source first', 'err');
+      if (document.getElementById('dexLuaEngine').value !== 'rust') {
+        return showToast('Selected engine is not integrated', 'err');
+      }
+      runBtn.disabled = true;
+      document.getElementById('dexLuaStatus').textContent = 'Running';
+      document.getElementById('dexLuaElapsed').textContent = 'Processing with Rust JNI...';
+      output.value = '';
+      renderOutput();
+      startedAt = performance.now();
+      try {
+        const result = await callNative('deobfuscateAsync', source);
+        if (result.error) throw new Error(result.error);
+        output.value = result.result || '';
+        outputHL.innerHTML = highlightLuaFast(output.value, 18000) + '\n';
+        const elapsed = ((performance.now() - startedAt) / 1000).toFixed(2);
+        document.getElementById('dexLuaStatus').textContent = output.value ? 'Complete' : 'No output';
+        document.getElementById('dexLuaElapsed').textContent = elapsed + 's • Built-in Rust JNI';
+        renderOutput();
+        showToast(output.value ? 'Deobfuscation complete' : 'Engine returned empty output', output.value ? 'ok' : 'err');
+      } catch (error) {
+        document.getElementById('dexLuaStatus').textContent = 'Failed';
+        document.getElementById('dexLuaElapsed').textContent = error.message || 'Engine error';
+        showToast(error.message || 'Deobfuscation failed', 'err');
+      } finally {
+        runBtn.disabled = false;
+      }
+    });
+
+    document.getElementById('dexLuaCopyBtn').addEventListener('click', () => {
+      if (!output.value) return;
+      if (window.AndroidBridge) window.AndroidBridge.copyToClipboard(output.value);
+      else if (navigator.clipboard) navigator.clipboard.writeText(output.value);
+      showToast('Output copied');
+    });
+    document.getElementById('dexLuaSendDashBtn').addEventListener('click', () => {
+      if (!output.value) return;
+      sourceEditor.value = output.value;
+      updateInputMonitor();
+      document.querySelector('.nav-btn[data-tab="dashboard"]').click();
+      showToast('Output sent to Dashboard');
+    });
+    document.getElementById('dexLuaExportBtn').addEventListener('click', () => {
+      if (!output.value) return;
+      if (window.AndroidBridge) window.AndroidBridge.saveLuaFile(outputName, output.value);
+      else showToast('Export is available in the Android app', 'err');
+    });
+    renderInput();
+    renderOutput();
+  })();
 
   // ===== Files Tab & Deobfuscator =====
   const filesList = document.getElementById('filesList');
