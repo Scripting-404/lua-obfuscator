@@ -26,3 +26,22 @@ Proyek ini mengubah webtool **Scripting 404 Obfuscator** menjadi aplikasi Androi
    ```
 3. Buka tab **Actions** di repository GitHub Anda, pilih workflow **Build Android APK (Rust + Kotlin)**.
 4. Setelah selesai (±3–5 menit), unduh file `scripting404-obfuscator-apk` di bagian **Artifacts** (berisi `app-debug.apk` yang siap langsung diinstal di HP Android).
+
+
+## Upgrade 4.4.0 — DEX Analyzer
+
+- Added a dedicated **DEX** bottom-navigation tab.
+- Select an Android `.dex` file from device storage and analyze it offline.
+- Rust JNI engine validates the DEX header and extracts class descriptors, method index names, and a bounded string-pool report.
+- Export the report as `.txt` or copy it to the clipboard.
+- Existing Lua Obfuscator and its Scripting 404 Lua deobfuscation format remain unchanged.
+
+**Important limitation:** this module is a structural DEX analyzer, not a full Java/Kotlin decompiler. It cannot reliably restore renamed identifiers or reconstruct source code from stripped DEX files. A complete source decompiler would require a dedicated decompiler such as JADX (a separate, substantially larger integration).
+
+### Build validation
+
+The Rust engine requires the Rust toolchain and Android NDK targets used by the existing GitHub Actions workflow. Run `cargo fmt --check` and `cargo test` inside `rust-engine/`, then build the APK through GitHub Actions.
+
+## Optional Lua/Luau tool sources
+
+A curated source collection from the supplied archive is stored in `lua-tools/source-collection/`. These are source references and are not all wired into the Android UI. Review each tool's runtime requirements and license before enabling or redistributing it. See that folder's README and manifest.

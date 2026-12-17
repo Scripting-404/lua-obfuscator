@@ -1247,3 +1247,133 @@ mod tests {
         }
     }
 }
+
+
+// ===== Android DEX inspection (offline, bounded parser) =====
+fn dex_u16(data: &[u8], off: usize) -> Result<u16, String> {
+    let b = data.get(off..off + 2).ok_or("DEX truncated while reading u16")?;
+    Ok(u16::from_le_bytes([b[0], b[1]]))
+}
+fn dex_u32(data: &[u8], off: usize) -> Result<u32, String> {
+    let b = data.get(off..off + 4).ok_or("DEX truncated while reading u32")?;
+    Ok(u32::from_le_bytes([b[0], b[1], b[2], b[3]]))
+}
+fn dex_uleb(data: &[u8], mut off: usize) -> Result<(usize, usize), String> {
+    let mut value = 0usize;
+    let mut shift = 0;
+    for _ in 0..5 {
+        let byte = *data.get(off).ok_or("DEX truncated in ULEB128")?;
+        off += 1;
+        value |= ((byte & 0x7f) as usize).checked_shl(shift).ok_or("ULEB128 overflow")?;
+        if byte & 0x80 == 0 { return Ok((value, off)); }
+        shift += 7;
+    }
+    Err("Invalid ULEB128 value".to_string())
+}
+fn dex_string(data: &[u8], off: usize) -> Result<String, String> {
+    let (_, mut p) = dex_uleb(data, off)?;
+    let end = data[p..].iter().position(|b| *b == 0).map(|n| p+n)
+        .ok_or("Unterminated DEX string")?;
+    let value = String::from_utf8_lossy(&data[p..end]).into_owned();
+    p = end;
+    let _ = p;
+    Ok(value)
+}
+pub fn inspect_dex(data: &[u8]) -> Result<String, String> {
+    if data.len() < 112 { return Err("File is too small to be a DEX file.".into()); }
+    if &data[0..4] != b"dex\n" || data[7] != 0 {
+        return Err("Invalid DEX magic. Select an Android .dex file.".into());
+    }
+    let file_size = dex_u32(data, 32)? as usize;
+    let header_size = dex_u32(data, 36)? as usize;
+    if header_size != 112 || file_size > data.len() || file_size < 112 {
+        return Err("Invalid DEX header or declared file size.".into());
+    }
+    let string_count = dex_u32(data, 56)? as usize;
+    let string_off = dex_u32(data, 60)? as usize;
+    let type_count = dex_u32(data, 64)? as usize;
+    let type_off = dex_u32(data, 68)? as usize;
+    let method_count = dex_u32(data, 88)? as usize;
+    let method_off = dex_u32(data, 92)? as usize;
+    let class_count = dex_u32(data, 96)? as usize;
+    let class_off = dex_u32(data, 100)? as usize;
+    for (name, count, off, width) in [
+        ("string_ids", string_count, string_off, 4usize),
+        ("type_ids", type_count, type_off, 4usize),
+        ("method_ids", method_count, method_off, 8usize),
+        ("class_defs", class_count, class_off, 32usize),
+    ] {
+        let bytes = count.checked_mul(width).ok_or("DEX table size overflow")?;
+        if count > 2_000_000 || (count > 0 && (off < 112 || off.checked_add(bytes).filter(|e| *e <= file_size).is_none())) {
+            return Err(format!("Invalid or out-of-range {name} table."));
+        }
+    }
+    let mut strings = Vec::with_capacity(string_count);
+    for i in 0..string_count {
+        let off = dex_u32(data, string_off + i*4)? as usize;
+        if off >= file_size { return Err("String data offset is out of range.".into()); }
+        strings.push(dex_string(&data[..file_size], off)?);
+    }
+    let mut types = Vec::with_capacity(type_count);
+    for i in 0..type_count {
+        let idx = dex_u32(data, type_off + i*4)? as usize;
+        types.push(strings.get(idx).cloned().unwrap_or_else(|| "<invalid-type>".into()));
+    }
+    let mut methods = Vec::with_capacity(method_count);
+    for i in 0..method_count {
+        let p = method_off + i*8;
+        let class_idx = dex_u16(data, p)? as usize;
+        let name_idx = dex_u32(data, p+4)? as usize;
+        let owner = types.get(class_idx).cloned().unwrap_or_else(|| "<unknown>".into());
+        let name = strings.get(name_idx).cloned().unwrap_or_else(|| "<unknown>".into());
+        methods.push((owner, name));
+    }
+    let mut out = String::new();
+    out.push_str("Scripting 404 — DEX Analysis\n");
+    out.push_str("============================\n");
+    out.push_str(&format!("File size: {} bytes\nDEX version: {}\nStrings: {}\nTypes: {}\nMethods: {}\nClasses: {}\n\n",
+        file_size, String::from_utf8_lossy(&data[4..7]), string_count, type_count, method_count, class_count));
+    out.push_str("CLASSES\n-------\n");
+    for i in 0..class_count {
+        let p = class_off + i*32;
+        let class_idx = dex_u32(data, p)? as usize;
+        let desc = types.get(class_idx).map(String::as_str).unwrap_or("<invalid-class>");
+        out.push_str(desc);
+        out.push('\n');
+    }
+    out.push_str("\nMETHOD INDEX\n------------\n");
+    for (owner, name) in methods.iter().take(20000) {
+        out.push_str(owner); out.push_str(" -> "); out.push_str(name); out.push('\n');
+    }
+    if methods.len() > 20000 { out.push_str("\n[Method list truncated at 20,000 entries]\n"); }
+    out.push_str("\nSTRING POOL (first 2,000)\n------------------------\n");
+    for (i, value) in strings.iter().take(2000).enumerate() {
+        let clean: String = value.chars().filter(|c| !c.is_control() || *c == '\t').collect();
+        out.push_str(&format!("[{i}] {clean}\n"));
+    }
+    if strings.len() > 2000 { out.push_str("\n[String pool truncated at 2,000 entries]\n"); }
+    out.push_str("\nNOTE: This is structural DEX analysis, not full Java/Kotlin source reconstruction. ");
+    out.push_str("Obfuscated identifiers cannot generally be restored without mapping/debug metadata.\n");
+    Ok(out)
+}
+
+#[no_mangle]
+pub extern "system" fn Java_com_scripting404_obfuscator_RustEngine_analyzeDex<'local>(
+    mut env: JNIEnv<'local>,
+    _class: JClass<'local>,
+    encoded: JString<'local>,
+) -> jstring {
+    let input: String = match env.get_string(&encoded) {
+        Ok(s) => s.into(),
+        Err(e) => return make_error_jstring(&mut env, &format!("JNI input error: {e}")),
+    };
+    let decoded = match base64::Engine::decode(&base64::engine::general_purpose::STANDARD, input.as_bytes()) {
+        Ok(bytes) => bytes,
+        Err(_) => return make_error_jstring(&mut env, "Invalid Base64 file data."),
+    };
+    match inspect_dex(&decoded) {
+        Ok(result) => env.new_string(format!("OK:{result}"))
+            .map(|s| s.into_raw()).unwrap_or(std::ptr::null_mut()),
+        Err(err) => make_error_jstring(&mut env, &err),
+    }
+}

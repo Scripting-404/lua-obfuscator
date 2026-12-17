@@ -1,0 +1,1167 @@
+{
+  "collection": "Lua/Luau deobfuscator source collection",
+  "version": "4.4.1",
+  "source_archive": "dex_files.zip",
+  "included_file_count": 219,
+  "excluded_file_count": 15,
+  "note": "Source collection only. Individual engines have different runtimes, dependencies and licenses; they are not all wired into the Android UI.",
+  "files": [
+    {
+      "path": "77fuscator.js",
+      "bytes": 6322,
+      "sha256": "0e1f023ea8101b95cd1c0f40745e0d71a5a5462b9861a11cae2561b15022ce9c"
+    },
+    {
+      "path": "Utils/io.js",
+      "bytes": 65917,
+      "sha256": "004b99a059268f1685149cb3383ad73eca48cf0cd4f93d1e48cdaad92abb4c3d"
+    },
+    {
+      "path": "Utils/out.js",
+      "bytes": 58306,
+      "sha256": "4f535e4b876d7adaee15219e24a53147a533fcce545e4eee4afcb1b48e1b3b9a"
+    },
+    {
+      "path": "Utils/vm.js",
+      "bytes": 42311,
+      "sha256": "d3c533a037dddffda9199552df56a71da2e47c90ed5422d67ca123c3b24d3e81"
+    },
+    {
+      "path": "clyde/cli.js",
+      "bytes": 1417,
+      "sha256": "43af79f8eab602c55b199cab49ed96c8a9af9d365249c2b95750fb7274cc45ae"
+    },
+    {
+      "path": "clyde/clyde/lift2.js",
+      "bytes": 6566,
+      "sha256": "05af3c05733822d3be802259371d8d481928255cb9848a6b7468e9717222d9f5"
+    },
+    {
+      "path": "clyde/clyde/liftreg2.js",
+      "bytes": 3348,
+      "sha256": "d8f989ceea9bb3979bb658661c4f28a42893b2e357fafaec9257520f1cee4736"
+    },
+    {
+      "path": "clyde/clyde/reginner.js",
+      "bytes": 15749,
+      "sha256": "14a2aa1d846813e288faed7c070935387f8af348dc0a23b4fe7fcb0f3883b58e"
+    },
+    {
+      "path": "clyde/clyde/regskel.js",
+      "bytes": 8105,
+      "sha256": "2233ef492a1ef3893e71d5e338555482bb91c8e1deaa8ec4342b6c7a2ccf3843"
+    },
+    {
+      "path": "clyde/clyde_static_deob.js",
+      "bytes": 159318,
+      "sha256": "97f82638c272dd0f5d19ec499dae022ac32e12c0b18f9c98ced74eb0ab8e7c4b"
+    },
+    {
+      "path": "clyde/package.json",
+      "bytes": 440,
+      "sha256": "d01f00d682e761785224def505b54d2f5b97954ad3cb137d4cbac74393bb603b"
+    },
+    {
+      "path": "clyde_static_deob.js",
+      "bytes": 162998,
+      "sha256": "6be4e3fff1ebe24474525847312309c8da6c97b9e144536c6870dd7250fef599"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/README.txt",
+      "bytes": 952,
+      "sha256": "65c7590935748e8930db4bdfa9d83354927e54ffcf08b27ee480baea7995404d"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/HOSTING.txt",
+      "bytes": 1797,
+      "sha256": "0b3b6c4582a5a123f21a1fb578d571d7636e6d78ea252bfead0bd8ddd580f379"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/backend.py",
+      "bytes": 12880,
+      "sha256": "5fd54a6e64e70b273cedede62a88409ec3c7d1a26247e094a40a98b101444ebf"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/build_luau.py",
+      "bytes": 4114,
+      "sha256": "a747100e41cf73c1a397f8a8bd026a07813f0536dc1536c64056566c3cecd8f5"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/cli.py",
+      "bytes": 12417,
+      "sha256": "bbb8826e1d86339b3ab2621a803dce484d07778c1c742ae7fa2a02fc7cc72b0d"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/codegen.py",
+      "bytes": 75585,
+      "sha256": "c2271084d9519894eb587f390daa01f02071f01a7b49734cb43bff2ee7910af6"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/datatypes.luau",
+      "bytes": 27867,
+      "sha256": "54803d3a1bcec2982b19a4d56f642a224c1889f93337bd3e191e8c1ce1cfc674"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/deob.py",
+      "bytes": 8318,
+      "sha256": "60c3a23f2e1a08b04f415c889e60459d22cc139ecf93a82d1c1760406d68a5ac"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/fold.py",
+      "bytes": 38493,
+      "sha256": "e1f03c4dce4497b81b6cc776586c7143d2d378fe6974c6e69b9b4c1303bfc082"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/gen_roblox.py",
+      "bytes": 2387,
+      "sha256": "4757f0049f45849eccb4b43d3befb64cb0f2d34ae2f513462aad2dcbc48dbf3e"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/gen_unicode.py",
+      "bytes": 1869,
+      "sha256": "d8183af76f5bf4404221574968b0d17520c9f761b389cc6016380e18d8c989fc"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/harness.py",
+      "bytes": 24378,
+      "sha256": "d4edf824e25f7e504f2c893f8d3fa308f49242719a20552f3ee08a8404ab4425"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/idioms.py",
+      "bytes": 35141,
+      "sha256": "8ae3a77ef996626419626b9a90dc2d61dfa96967f32a581abdee668ff5561f5b"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/ir.py",
+      "bytes": 6517,
+      "sha256": "a94667d530f9607658bee25287d32111046742a2684809653b04dcc6e0e3dd05"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/lexer.py",
+      "bytes": 4725,
+      "sha256": "286e9629baa4b1d3323b6dde2a5702b095d4ffe68ca190c456c7752928fad25b"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/localfuncs.py",
+      "bytes": 2521,
+      "sha256": "96452e338807ac0299c51283b1da11a36ebf425d7a813a1114bb099ce35680ef"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/loops.py",
+      "bytes": 15812,
+      "sha256": "b61a31eca4d2dca85682d783d5c44753f58b0c85f049a4d2edd10cc064fcb531"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/luasym.py",
+      "bytes": 39383,
+      "sha256": "447f88492441e40319d56f16f5a3a81125fcdaf15b2405d80c2d95f5818834a6"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/luauast.py",
+      "bytes": 10252,
+      "sha256": "d7c94b9c38dacc7a284fefcef02554ef46c2673f12db8afa7828637f75febca1"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/namefuncs.py",
+      "bytes": 7348,
+      "sha256": "052447559ffa3b5561e1dd48274c7b4c6a4aa2d2b18f06f8f98b96f000a75b6b"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/names.py",
+      "bytes": 56886,
+      "sha256": "811964b2d114ff91925d4358f99546a562920a078b9128b5b7deeb03151d2e32"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/obfuscators/__init__.py",
+      "bytes": 1004,
+      "sha256": "b4a13974bc82598856da5262201404b21761e237b0fb1ab49af4f7df417639e3"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/obfuscators/base.py",
+      "bytes": 3245,
+      "sha256": "13080d32630266f6b9d5b520785628c444438da45e14caf6cbde7d4abe0ff6ca"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/obfuscators/luraph_v14_7/__init__.py",
+      "bytes": 2318,
+      "sha256": "8d61365b9149448b62456edb704a6c80a9b487f436b37125d4b9a8db97a45000"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/obfuscators/luraph_v14_7/devirt.py",
+      "bytes": 241287,
+      "sha256": "55686ea239ec790536b22f4a04cd8c93a5a26ecb605c88d1b69f110f211d3594"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/obfuscators/luraph_v14_7/driver.py",
+      "bytes": 30410,
+      "sha256": "6c2ce8a17885ddb765445d1f3333d9241a7e0fc4c5f094cbacc41a4fb6dca867"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/obfuscators/luraph_v14_7/optrace.py",
+      "bytes": 3284,
+      "sha256": "9db0c4e4229f0890df129f235d8116d77349742ad6aa78fbdc7310d99bda8184"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/obfuscators/luraph_v14_7/vmmap.py",
+      "bytes": 25509,
+      "sha256": "800e53dd8f314834892bcd4ea09952b7bce3868f6fd7ded0c94e2f267e86045e"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/obfuscators/luraph_v14_8/__init__.py",
+      "bytes": 2321,
+      "sha256": "68979e2a2e36f65fcd65aa141a2f60ba9fff011f43728f82b9f81afcbc3ed9ba"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/obfuscators/luraph_v14_8/devirt.py",
+      "bytes": 238425,
+      "sha256": "babe112e9c650db2bc7ed3aed19ce7cc880ea2fdfaab1bc31027444288243cea"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/obfuscators/luraph_v14_8/driver.py",
+      "bytes": 31738,
+      "sha256": "68cdc4dac06f678ccd22cee36b99053715fd22a3c3ecbf74f6cf63f80a3b0096"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/obfuscators/luraph_v14_8/optrace.py",
+      "bytes": 3284,
+      "sha256": "3c0a2cf7ee1dcfd23b8d6a15f62582756eb2eb63ba0436e4be29cb4ec3f9cb5a"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/obfuscators/luraph_v14_8/vmmap.py",
+      "bytes": 25509,
+      "sha256": "a160e7a40fcf94573b7c1b59474bb61fddf3bdedb1ed82b3216905791a06abc9"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/obfuscators/luraph_v14_9/__init__.py",
+      "bytes": 2321,
+      "sha256": "ac768bcf207d0c7ae7f420a830059e3d71a62f1b53b54432dcf92ae2f3ec27dc"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/obfuscators/luraph_v14_9/devirt.py",
+      "bytes": 239012,
+      "sha256": "0b3f3adb2ef66d4db2d535af0f770af092b3df2354f3206258edab67ab874896"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/obfuscators/luraph_v14_9/driver.py",
+      "bytes": 31197,
+      "sha256": "60862ec11ab48db771c4816e8ecaeaae59b4bc45b097d163de1c21bfb9616165"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/obfuscators/luraph_v14_9/optrace.py",
+      "bytes": 3284,
+      "sha256": "3722f9aedd04dde4a3ba2126970ba2795bd832c7666b255355df0225fefd6e48"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/obfuscators/luraph_v14_9/vmmap.py",
+      "bytes": 25628,
+      "sha256": "d3a60a661236acd144c2024593e4db7303f75000b047ab8b34bc40c5e3f2db1a"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/obfuscators/luraph_v15/__init__.py",
+      "bytes": 2617,
+      "sha256": "5ed5a94ff958fecb484792f631a27617edf5bfefa4b1a165be80f18ef4e70f4e"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/obfuscators/luraph_v15/devirt.py",
+      "bytes": 154603,
+      "sha256": "3af7e556a2218db68240e2983ee73460bb1b79bdfc2df0c120d9811116a0a142"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/obfuscators/luraph_v15/driver.py",
+      "bytes": 18772,
+      "sha256": "91f2966296eaf63517612aa406d87a1d0f49535fec5f55af3566efa19c7f3f93"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/obfuscators/luraph_v15/options.txt",
+      "bytes": 1278,
+      "sha256": "f72523ee512ddce74d26be168e69ef7a77b56ad9d2f6c8a56b75ef00b8fc7349"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/obfuscators/luraph_v15/optrace.py",
+      "bytes": 3273,
+      "sha256": "9ba3dea6cd2b0c3a132728902cda6c6f08c93124b2c53b9596974f5b7b096497"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/obfuscators/luraph_v15/vmmap.py",
+      "bytes": 19143,
+      "sha256": "13a4d843cca2832ef06688f0dbfff3010f46c9b0dc0a707a0aaaee07ef2a6825"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/requirements.txt",
+      "bytes": 41,
+      "sha256": "30f94c6a9c83d318af535685d3baf9294bcde540eff07b4de96c006ef5f1c4f4"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/roblox_api.luau",
+      "bytes": 258935,
+      "sha256": "e514633bd294261c823396aefa77c5f249f1b63ad8963aec76744cb00c1f0f3e"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/setup_luau_linux.sh",
+      "bytes": 544,
+      "sha256": "127bcc0009e5e20317982b8452b2788df364e757e14c9e4ab5858c30649009e6"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/spacing.py",
+      "bytes": 2648,
+      "sha256": "4a771f7aa1ee595974115810ea2cd60ccfc0997d7ea401160f9b3b659d088e83"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/strip_runtime.py",
+      "bytes": 21820,
+      "sha256": "d9f17fb8ba4643a0b02a302126fb41fdee23b57c0501bd9d7d0ffedcf3e36ca1"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/structure.py",
+      "bytes": 49017,
+      "sha256": "f2ee7bac549014ae2180fa636d67a7b20f30b612e1bf78f11471e578d0476ed0"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/summary.py",
+      "bytes": 3945,
+      "sha256": "3807a1fd4b87f3ff1055b9fafdd9144606080c44a36ae6c46c7c1b2b985a8de8"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/tidy.py",
+      "bytes": 18856,
+      "sha256": "5d107e087a329e3fc3fa38cabe92a9cbdd78c90daa270c7e81db28f3b58adeb8"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/traceout.py",
+      "bytes": 2092,
+      "sha256": "321e13ad05be924081f72f746e0b7f40c7951b58b60e654e9aae777f6fcbbdc0"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/unflatten.py",
+      "bytes": 43743,
+      "sha256": "dca9a3a6e18f4ceac056b1e3d3f07230dc687cf1d6869c5b984d9784c03befcb"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/unicode_data.luau",
+      "bytes": 43818,
+      "sha256": "23ddeb9a4548ff743a0e2fc4ec90ebffb19c54afbecc9b2de4888fbde75036b9"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/variables.py",
+      "bytes": 40351,
+      "sha256": "0e943697ea1c0dab11199fe2533fd5729e44f076baa51428f50d82df8c4212b2"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/zstd.luau",
+      "bytes": 20485,
+      "sha256": "23086904788a9209465cc30d2ed83ce85711d41fb47d457652f45a38bf87155a"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15-engine/bin/luau",
+      "bytes": 2988848,
+      "sha256": "d83d87041513c50a4d27997c588bc892ee1285299996d747d6998fa44457e19d"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15-engine/bin/luau-ast",
+      "bytes": 2619128,
+      "sha256": "b23fa0863037a6d20c99123c2d76b7767ff5dc4308d883355e4986c20c26fb91"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15-engine/bin/readme.txt",
+      "bytes": 34,
+      "sha256": "cb5cd35ca5d956c20fc0fe6f7d62c4141710e6a7b6975d6bbbfda0c3f9a6ea2b"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15.1-engine/LICENSE",
+      "bytes": 1067,
+      "sha256": "d4c17ef6b65914bd871238eb2393b85094932a895e3ba0f9a74cb40b1c4e41ba"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15.1-engine/bin/luau",
+      "bytes": 3600760,
+      "sha256": "2f863bcda9b8b8f3a12ca78a970b768348b1e1e38affeb3ecf95e10c96569413"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15.1-engine/bin/luau-ast",
+      "bytes": 2686776,
+      "sha256": "bd887372600fa9630d8c84c53672449ecf616d9d9ed66169d9cbce51f84c1323"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15.1-engine/bin/readme.txt",
+      "bytes": 34,
+      "sha256": "cb5cd35ca5d956c20fc0fe6f7d62c4141710e6a7b6975d6bbbfda0c3f9a6ea2b"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15.1-engine/build_luau.py",
+      "bytes": 11495,
+      "sha256": "195ec26081c5efacf14d69cab2b15a9e9e71aba1fec0b5b09522484f2380c6a9"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15.1-engine/core/backend.py",
+      "bytes": 6858,
+      "sha256": "5a5eca31b5becc618fd46d147248d2933a946083e3dee8086c65360ba3f9e9e2"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15.1-engine/core/codegen.py",
+      "bytes": 69701,
+      "sha256": "6b493d498fc8b41783de9dec9f674d933e9f89745fd5fc06050825014e91283c"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15.1-engine/core/harness.py",
+      "bytes": 27754,
+      "sha256": "0542e95aef8185fc3cefe5dc416052125e9ffd6112d4f1024d74d73425da2693"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15.1-engine/core/idioms.py",
+      "bytes": 31441,
+      "sha256": "c2faab271493c104dfee4afbaa0bbbf837cf51eb77ad4b0234679acd4d440fec"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15.1-engine/core/ir.py",
+      "bytes": 6393,
+      "sha256": "6fc9417ca5c36b98e94be3cc484ba4d0c6e532e07abe4111b5c4cbebcc4313c5"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15.1-engine/core/lexer.py",
+      "bytes": 4459,
+      "sha256": "82193796933968cb1ac0b80cb33e0aea6a709c447b47c000eb06c9cccc7958cb"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15.1-engine/core/localfuncs.py",
+      "bytes": 2257,
+      "sha256": "606cff3f699acb54ca9f24288c053b97a853931b68eb530f1aa8ddbd7472317f"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15.1-engine/core/loops.py",
+      "bytes": 12837,
+      "sha256": "34e5317e08d456bf44e53b5a90f5d60f8baeb62e236c783e2f26de63edbe7112"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15.1-engine/core/luasym.py",
+      "bytes": 45821,
+      "sha256": "bae24a5b25ae6902a725083f377d9491343fe7992a25b55de62ac5b5d4a1815b"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15.1-engine/core/luauast.py",
+      "bytes": 9312,
+      "sha256": "baf06477f6c652b57b5846ea936556f68d86e87861f947fe072ec88e90679e24"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15.1-engine/core/names.py",
+      "bytes": 27996,
+      "sha256": "5f130300f63ed7063d2c14befee4ba5f6f8acf1fa08073f4076aa5eb5ce3daa4"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15.1-engine/core/names_refine.py",
+      "bytes": 56886,
+      "sha256": "811964b2d114ff91925d4358f99546a562920a078b9128b5b7deeb03151d2e32"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15.1-engine/core/obfuscators/__init__.py",
+      "bytes": 122,
+      "sha256": "005cbe81b89f655232ca6975083021fd102057c9cc30a0e2ee9e63eaf0fe76d4"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15.1-engine/core/obfuscators/base.py",
+      "bytes": 2365,
+      "sha256": "6285ffef3f188b561b0318fabb5546708288bf1e81dffa8c92e36484a551975d"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15.1-engine/core/obfuscators/luraph_v14/__init__.py",
+      "bytes": 283,
+      "sha256": "b9adf060cdfa4751706ec3e2a9ed240ae983b63601c7d579c48c97a37c488257"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15.1-engine/core/obfuscators/luraph_v14/devirt.py",
+      "bytes": 20119,
+      "sha256": "439ebdba4340a71a437875fe04a99868bdc766a3d57e93179795a7f6f3ef52be"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15.1-engine/core/obfuscators/luraph_v14/driver.py",
+      "bytes": 340,
+      "sha256": "7db09ca7d5530e073f72f093c34537c4c65d270cf7bb6f2bd94547c3d7c52376"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15.1-engine/core/obfuscators/luraph_v14/vmmap.py",
+      "bytes": 16632,
+      "sha256": "389d9f768d007f90fccd258eb8e7e18ac8abed63688f2be23c32ffc81528a6ac"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15.1-engine/core/obfuscators/luraph_v15/__init__.py",
+      "bytes": 2237,
+      "sha256": "542d4990ddda961abcc0bb6aa3a723b9fbfb70912aec01bdaa293dbb36ad2eaf"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15.1-engine/core/obfuscators/luraph_v15/devirt.py",
+      "bytes": 235033,
+      "sha256": "d7aebb4d9b9646537b23c7f00635fadb970da601556abace845d37957ec17e61"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15.1-engine/core/obfuscators/luraph_v15/driver.py",
+      "bytes": 19814,
+      "sha256": "b0b2eae5ed644db0b8ac3a71a9b2ad271da80d90151c36742a33296e77a8751f"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15.1-engine/core/obfuscators/luraph_v15/vmmap.py",
+      "bytes": 27581,
+      "sha256": "4b21b43ac2047bcc67d61b570faae65c5c0998532d47780182df0f699ba79cf2"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15.1-engine/core/spacing.py",
+      "bytes": 1874,
+      "sha256": "7c33dc5fbfad5e7d8f45d65bcab4663672f3b2bc06516b407c876df90b8564b4"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15.1-engine/core/structure.py",
+      "bytes": 44276,
+      "sha256": "2afd2e0d29770a80ccf47e179d28b2942e9beae80025d9036366c78e64c83bcc"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15.1-engine/core/traceout.py",
+      "bytes": 1585,
+      "sha256": "3493819eb91ac6ae9e49a6272d0f44163b4c864bb4ae43b42849ac8d38437237"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15.1-engine/core/variables.py",
+      "bytes": 37257,
+      "sha256": "bb633886b43ababee2b89fa64e7611de5a5763ad06c9d2b41bb76ba3a734de30"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15.1-engine/deob.js",
+      "bytes": 8778,
+      "sha256": "94b7f408713ce5dd06c0c7759969add8e2c1f86a2df80aaebc9d1b2f6a57715d"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15.1-engine/package.json",
+      "bytes": 371,
+      "sha256": "c280789f8f83ff3156414840925c17c94b72874cda282ee9110f51fa837d12d3"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15.1-engine/protocol.json",
+      "bytes": 824,
+      "sha256": "9c811aa00389abce64c46c895aa3f3750212e39d4e8f667f212a017739b3c66c"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15.1-engine/runtime/datatypes.luau",
+      "bytes": 39413,
+      "sha256": "db0f7d3b7270cf3e777e263b0c14111170117929112db4c7b993b37d856b47bd"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15.1-engine/runtime/roblox_api.luau",
+      "bytes": 258935,
+      "sha256": "e514633bd294261c823396aefa77c5f249f1b63ad8963aec76744cb00c1f0f3e"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15.1-engine/runtime/unicode_data.luau",
+      "bytes": 43818,
+      "sha256": "23ddeb9a4548ff743a0e2fc4ec90ebffb19c54afbecc9b2de4888fbde75036b9"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15.1-engine/runtime/zstd.luau",
+      "bytes": 20485,
+      "sha256": "23086904788a9209465cc30d2ed83ce85711d41fb47d457652f45a38bf87155a"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15.1-engine/src/detect.js",
+      "bytes": 3341,
+      "sha256": "299ce37629a91f5d50ec18323b732cfff55e49fbb86e981114b8a1cf10c2c8e4"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15.1-engine/src/devirt_bridge.py",
+      "bytes": 3024,
+      "sha256": "af208107369f5f399bfdd390fa31963eb95debbb168fb47fb20ca4ecc6b2c91c"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15.1-engine/src/driver.js",
+      "bytes": 9690,
+      "sha256": "d9035569d889346f3ced04c57ae7824ef933a9082d648ec1bca5db6305420182"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15.1-engine/src/harness.js",
+      "bytes": 22134,
+      "sha256": "610396c1778db7654e114f3b0994e882193e5b644da74b5d29f434915347c236"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15.1-engine/src/parallel.js",
+      "bytes": 9347,
+      "sha256": "5cf8f36e4d70c12e3180e86f788caf638051be76adcae0823d494ec88c3278f3"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15.1-engine/src/pyenv.js",
+      "bytes": 702,
+      "sha256": "b48c7ea818848a30fc94a4c66cc7e3790fd42e5507cd03df0036fce64c131daf"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15.1-engine/src/tidy.js",
+      "bytes": 3463,
+      "sha256": "73d11bb4c17a66e4414a4e7be419875a00a7c42c52344d9f2739f8a81f9c93af"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15.1-engine/src/traceout.js",
+      "bytes": 1041,
+      "sha256": "fd13c8bffa1033e05ac15bad5fd3d736b6a389070271408a1bc995481282ec66"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15.1-engine/src/vmmap.js",
+      "bytes": 24031,
+      "sha256": "96c251de3582553cdd5fedde0aeb61275b372b87aa1ba663c39767917db58ece"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15.1-engine/src/vmmap14.js",
+      "bytes": 13383,
+      "sha256": "8f4ad48ba506499edc402222cb20ff22b11aa8ae362fda014c91af18ebcbb7ff"
+    },
+    {
+      "path": "dotnet.js",
+      "bytes": 2540,
+      "sha256": "2003d32cc137030af14d8292a4db6cb6e7c313da0912e7ce0e88fd8a5a690244"
+    },
+    {
+      "path": "goofyscator.js",
+      "bytes": 6030,
+      "sha256": "db731fe37a0343783f1c0f47f9f88933d7b69be312377fe4a8f70c0b35dbbc3f"
+    },
+    {
+      "path": "hercules.js",
+      "bytes": 6059,
+      "sha256": "804a6ea244758ab0c45e46deb523f62b28df80422b372c5e35c373864a22355b"
+    },
+    {
+      "path": "ib2_goto_decompile.js",
+      "bytes": 8983,
+      "sha256": "ebfef2674dcb1062059e4b2bb1e5cccbceb20eb637c0bd86b6d121ca25c11898"
+    },
+    {
+      "path": "ironbrew2.js",
+      "bytes": 9064,
+      "sha256": "1e1296d1e3bf1a102aa7a838879392ed030a88a050ba3603971d95b580926906"
+    },
+    {
+      "path": "ironveil.js",
+      "bytes": 3694,
+      "sha256": "f9cd6ca1c0efb602f2cff88232b637eca333c0cf18c83af1275fec3122c9be10"
+    },
+    {
+      "path": "luac_decompile.js",
+      "bytes": 10818,
+      "sha256": "bc9e5f8337b11cd28983145c3f2c00f6a30aafed4d1fcb73129822e397c5e44a"
+    },
+    {
+      "path": "luac_parser.js",
+      "bytes": 8018,
+      "sha256": "702f07c72ec76bcc29d4aba9baa7cf2b1fc798ba96b7adb350ee173fdab1107c"
+    },
+    {
+      "path": "luaobf/Utils/io.js",
+      "bytes": 65917,
+      "sha256": "004b99a059268f1685149cb3383ad73eca48cf0cd4f93d1e48cdaad92abb4c3d"
+    },
+    {
+      "path": "luaobf/Utils/out.js",
+      "bytes": 58306,
+      "sha256": "4f535e4b876d7adaee15219e24a53147a533fcce545e4eee4afcb1b48e1b3b9a"
+    },
+    {
+      "path": "luaobf/Utils/vm.js",
+      "bytes": 42311,
+      "sha256": "d3c533a037dddffda9199552df56a71da2e47c90ed5422d67ca123c3b24d3e81"
+    },
+    {
+      "path": "luaobf/deobf.js",
+      "bytes": 6287,
+      "sha256": "86449df2e446904d7537416f743868a06660f03d17f8b8494a47a0f818a623b4"
+    },
+    {
+      "path": "luaobf_deobf.js",
+      "bytes": 6287,
+      "sha256": "86449df2e446904d7537416f743868a06660f03d17f8b8494a47a0f818a623b4"
+    },
+    {
+      "path": "luast/deobf.py",
+      "bytes": 2851,
+      "sha256": "2cdb8fe42c7f6ddd061ab79015f85d347341f68a90920cf95fb3a35ca15d2fbe"
+    },
+    {
+      "path": "luast/luastdeob/analysis.py",
+      "bytes": 11306,
+      "sha256": "ff288a709b244a5ccfbf47778a9c589e7172e9a93e66569dce075122d053587c"
+    },
+    {
+      "path": "luast/luastdeob/ast_nodes.py",
+      "bytes": 4131,
+      "sha256": "704fca2de2f785a9e2ff805dc2fdb9f136583edbe667f8ac68df0cbfe29ca604"
+    },
+    {
+      "path": "luast/luastdeob/cleanup.py",
+      "bytes": 10880,
+      "sha256": "d572ddd23bd966247c33275407c980510a7b03c18d98015e8971e73f6e2c1558"
+    },
+    {
+      "path": "luast/luastdeob/crypto.py",
+      "bytes": 14177,
+      "sha256": "1faca9141a72136e123540f7981610851eba8a1b1301379a8edddad55c8cd76a"
+    },
+    {
+      "path": "luast/luastdeob/devirt.py",
+      "bytes": 11298,
+      "sha256": "976b50a6d6402c510c615bdb48b25b55025f159225fe7e398e02d56ab90f5c71"
+    },
+    {
+      "path": "luast/luastdeob/parser.py",
+      "bytes": 13076,
+      "sha256": "e9ffd1b7c249816ba29dcf1c1c773fddbd6f1b5a7fc86e5f76ea710263b904d9"
+    },
+    {
+      "path": "luast/luastdeob/pipeline.py",
+      "bytes": 4502,
+      "sha256": "492f18164656caff5f9043d0f1c6c9d66c6674434adc2a6a8de12ed634a7f677"
+    },
+    {
+      "path": "luast/luastdeob/polish.py",
+      "bytes": 9039,
+      "sha256": "c61bda85b13a532114ecc643993ae99878b9cd4603b380abe56922ce40ca98cf"
+    },
+    {
+      "path": "luast/luastdeob/printer.py",
+      "bytes": 7119,
+      "sha256": "3ce6730b8760d0b4b29a5520ebc3444a731a8490ce86fd44f60d0d8fdb1a0aa6"
+    },
+    {
+      "path": "luast/luastdeob/structure.py",
+      "bytes": 7189,
+      "sha256": "41a9f91b845bb816038fdc03c859db0773edaa5cfa29109553448e513e745001"
+    },
+    {
+      "path": "luast/luastdeob/values.py",
+      "bytes": 1529,
+      "sha256": "741419c4b1d428d7231aaa434faaac0b98474ac36a9b79e56ac1549fa333aec4"
+    },
+    {
+      "path": "luast/requirements.txt",
+      "bytes": 138,
+      "sha256": "3bf07aee2d9f98e74948430489babb967a5f6570bc2f8e45bcbc01321260e9b3"
+    },
+    {
+      "path": "luraph_v14_deob.js",
+      "bytes": 7008,
+      "sha256": "8ef71641757b99c61146258d90f518d339152c37864c0534c652f214a92e86be"
+    },
+    {
+      "path": "luraph_v15/deob.js",
+      "bytes": 7832,
+      "sha256": "2a5cab213cbb09971390d76c9d824cd695090e78734de1579d140ff20e2856c8"
+    },
+    {
+      "path": "luraph_v15/package.json",
+      "bytes": 392,
+      "sha256": "ed7929f4180e2f5239e66109f37c6fc1db320f7219d505e8da20b8d3d41c0820"
+    },
+    {
+      "path": "luraph_v15/src/detect.js",
+      "bytes": 2438,
+      "sha256": "e5754aac439776b20c7502c1e8af1622751f9955a19330abdaab504521b05b4d"
+    },
+    {
+      "path": "luraph_v15/src/devirt.js",
+      "bytes": 1413,
+      "sha256": "5e1bb28f23887b19072a5746a0fdd82e1bc555d8590c2dfdada60926458a2786"
+    },
+    {
+      "path": "luraph_v15/src/driver.js",
+      "bytes": 20609,
+      "sha256": "4d7da8245377f1a1d511a9f5e6eb1e6ff9643a240c409c611e70ec854b2d07de"
+    },
+    {
+      "path": "luraph_v15/src/harness.js",
+      "bytes": 13654,
+      "sha256": "2fda0bf97809c47e3087a12df4828dcc2434383092ccd57c1627de9ad17553ad"
+    },
+    {
+      "path": "luraph_v15/src/pyenv.js",
+      "bytes": 684,
+      "sha256": "55324f2671de36ff503deb9f3a24bf55386e9839d03f0a2a328b4fe97417b3c4"
+    },
+    {
+      "path": "luraph_v15/src/tidy.js",
+      "bytes": 2499,
+      "sha256": "11afa30ba473559b18f82aca8e538ca516ad9b9ebb2b7977e621dcd23520ade2"
+    },
+    {
+      "path": "luraph_v15/src/traceout.js",
+      "bytes": 1003,
+      "sha256": "d4644b583b73ffbb96b65737f17064b48727e00f39603832d4224b08323500ac"
+    },
+    {
+      "path": "luraph_v15/src/vmmap.js",
+      "bytes": 10754,
+      "sha256": "6bda27e7ae5ded89c111f2b5b2e95735e2edc501e78b42853e85b03da5b0da7e"
+    },
+    {
+      "path": "luraph_v15/src/vmmap14.js",
+      "bytes": 12775,
+      "sha256": "58ecd353f0fad13baad0cb9944eb410f3e907a7ad4604f6340e1fd42b8533d64"
+    },
+    {
+      "path": "luraph_v15_2.js",
+      "bytes": 11034,
+      "sha256": "0f6610ee65c153b1465943a8e5429a7f01b81ac57b3c681232acb32ed4ea28b8"
+    },
+    {
+      "path": "luraph_v15_2/deob.js",
+      "bytes": 11034,
+      "sha256": "8705ac58a34f8f273b257c71af7d8fa86017a2fc225edfcc9f8d1f9cefd82119"
+    },
+    {
+      "path": "luraph_v15_2/package.json",
+      "bytes": 352,
+      "sha256": "4a2f9c7b5751068944bb702946c7e83931cb6a761455137a974200c8615c4904"
+    },
+    {
+      "path": "luraph_v15_2/src/detect.js",
+      "bytes": 3666,
+      "sha256": "ed6357f11cefef8f59f6d847d46ec2dde7f4f70fd76d8fa4a354dcf96e7cf626"
+    },
+    {
+      "path": "luraph_v15_2/src/driver.js",
+      "bytes": 13099,
+      "sha256": "ac2f44ebbef0ce1df8e2b71b1124be8bb6bdcd0c3ffea3a7d7d3f4ad60b73aad"
+    },
+    {
+      "path": "luraph_v15_2/src/harness.js",
+      "bytes": 18416,
+      "sha256": "378e89346ae977fc29210afe2101728e7d5a7a83953fb6ac87feb1b2dd21c606"
+    },
+    {
+      "path": "luraph_v15_2/src/layers.js",
+      "bytes": 2400,
+      "sha256": "a1fa86dc0e036ba11577d18950c8721ff1a40ff84031b621dac12d79115b92c9"
+    },
+    {
+      "path": "luraph_v15_2/src/loops.js",
+      "bytes": 787,
+      "sha256": "ead9c82317815789c8a7579284e38be696d560f7c2312c63359be1b82f709137"
+    },
+    {
+      "path": "luraph_v15_2/src/pyenv.js",
+      "bytes": 673,
+      "sha256": "8ee5b991fdb6e14eeae3477052d22ee5871f844347eb0285dbb2415cd6fc6e00"
+    },
+    {
+      "path": "luraph_v15_2/src/tidy.js",
+      "bytes": 2223,
+      "sha256": "ac2872c945ef989a526e06d8d326e90a67920398ea92c1615e96a7ebc63a503f"
+    },
+    {
+      "path": "luraph_v15_2/src/traceout.js",
+      "bytes": 1044,
+      "sha256": "750d97085714113a8a47606549d2055dba0a74340b229f64652ad34da25c1abc"
+    },
+    {
+      "path": "luraph_v15_2/src/vmmap.js",
+      "bytes": 20197,
+      "sha256": "6fe8e5a7f180a56aed6b5f7a86d85b86328fba53e91698c21700a5d238553104"
+    },
+    {
+      "path": "luraph_v15_2/src/vmmap14.js",
+      "bytes": 12460,
+      "sha256": "671a41bbdfcce06016c168a2e6a4d16475bbe6009c9e1b2929cc61f2af1f853c"
+    },
+    {
+      "path": "luraph_v15_2_detect.js",
+      "bytes": 3666,
+      "sha256": "ed6357f11cefef8f59f6d847d46ec2dde7f4f70fd76d8fa4a354dcf96e7cf626"
+    },
+    {
+      "path": "luraph_v15_2_driver.js",
+      "bytes": 13099,
+      "sha256": "ac2f44ebbef0ce1df8e2b71b1124be8bb6bdcd0c3ffea3a7d7d3f4ad60b73aad"
+    },
+    {
+      "path": "luraph_v15_2_layers.js",
+      "bytes": 2400,
+      "sha256": "a1fa86dc0e036ba11577d18950c8721ff1a40ff84031b621dac12d79115b92c9"
+    },
+    {
+      "path": "luraph_v15_deob.js",
+      "bytes": 7113,
+      "sha256": "2b1763db40b819c27327a61aff587a8e8c8927eb970d7c104ccfd2ddd82f5ab2"
+    },
+    {
+      "path": "luraph_v15_detect.js",
+      "bytes": 2438,
+      "sha256": "e5754aac439776b20c7502c1e8af1622751f9955a19330abdaab504521b05b4d"
+    },
+    {
+      "path": "luraph_v15_driver.js",
+      "bytes": 20609,
+      "sha256": "4d7da8245377f1a1d511a9f5e6eb1e6ff9643a240c409c611e70ec854b2d07de"
+    },
+    {
+      "path": "luraph_v15_package.json",
+      "bytes": 392,
+      "sha256": "ed7929f4180e2f5239e66109f37c6fc1db320f7219d505e8da20b8d3d41c0820"
+    },
+    {
+      "path": "luraph_v15_runner.js",
+      "bytes": 7832,
+      "sha256": "47d66fca3c9a2eb901a58bfbe329571d91e6c0a137196f0478502da564691381"
+    },
+    {
+      "path": "moonsec.js",
+      "bytes": 4396,
+      "sha256": "75eb875cf7df8da7f0a364febdc026885d4620b1de32a4d9a6c904bf396daff0"
+    },
+    {
+      "path": "moonsec/bin/moonsec.js",
+      "bytes": 1566,
+      "sha256": "0bb0aa1eec3e8fc5ec332a59510dae7f8f1f5159c610799b8adca92997f468a6"
+    },
+    {
+      "path": "moonsec/bin/ms.js",
+      "bytes": 993,
+      "sha256": "e433f776b5c4d64ac6624d8b492dc02a6d2686e50e25c4502e3ae26f247f2911"
+    },
+    {
+      "path": "moonsec/package.json",
+      "bytes": 667,
+      "sha256": "3529f8c590709c13cec2f1eecc406251b16f6ed755c15e61ff02920bb9dba345"
+    },
+    {
+      "path": "moonsec/src/ast/Nodes.js",
+      "bytes": 10510,
+      "sha256": "5d07a7e978a7ada47f973feca3287c32180ce737643b7af69e2adbdaf75d84a5"
+    },
+    {
+      "path": "moonsec/src/decompiler.js",
+      "bytes": 2227,
+      "sha256": "3cde185d4b6373bb9afe6e7de9a2bb0d55e3bb01793702d8a0dcc4e3a8fb8194"
+    },
+    {
+      "path": "moonsec/src/deobf/bytecode-deobfuscator.js",
+      "bytes": 9337,
+      "sha256": "a6269e1a8e1ebad543ed24b9a7f57273c0f0b74669472066f13b45e498d4de1e"
+    },
+    {
+      "path": "moonsec/src/deobf/bytecode/deserializer.js",
+      "bytes": 3915,
+      "sha256": "22749fdcf825734f6781e62f154ab5437787843f4eea3bce67f4996454218047"
+    },
+    {
+      "path": "moonsec/src/deobf/bytecode/disassembler.js",
+      "bytes": 7697,
+      "sha256": "cd663f5a67d4ce9bea7ef4b3fa1ed886c90d9cc6ef3d57444376db4fc59e9544"
+    },
+    {
+      "path": "moonsec/src/deobf/bytecode/models.js",
+      "bytes": 2937,
+      "sha256": "fc74b67903775f3881fa13e3e7ce61e37ef3c5f52faf62e862f7fbb4b71a02c6"
+    },
+    {
+      "path": "moonsec/src/deobf/bytecode/serializer.js",
+      "bytes": 3511,
+      "sha256": "0ca779adce9fc938f2fdb4cc7fd1028d4567068cbb4ead0da7e36d0ad211195f"
+    },
+    {
+      "path": "moonsec/src/deobf/context.js",
+      "bytes": 327,
+      "sha256": "27360a0391d9164bd4f1f797c1861ea334d652f55d8fd3ad27303628ced40cdc"
+    },
+    {
+      "path": "moonsec/src/deobf/deobfuscator.js",
+      "bytes": 3373,
+      "sha256": "7c1a9ce3908d88c68da19b1ca83dc3b5e1b77526c58afeec7450614f93e504d9"
+    },
+    {
+      "path": "moonsec/src/deobf/lua-eval.js",
+      "bytes": 772,
+      "sha256": "2ad617bc312611f50645b2e50a301313e3047759648ba3aa2a40674dd348ce4a"
+    },
+    {
+      "path": "moonsec/src/deobf/rewriters/constant-folder.js",
+      "bytes": 2115,
+      "sha256": "fad496cbf7b22b8a94f0238ba231cb787de92fc7ba28bb0dd2e5c1437ec997d6"
+    },
+    {
+      "path": "moonsec/src/deobf/rewriters/constant-replacer.js",
+      "bytes": 779,
+      "sha256": "b1c600f474d2fcd1b267d5cd4050d7998255d40956766076d3e320d8d6e8fe1f"
+    },
+    {
+      "path": "moonsec/src/deobf/rewriters/control-flow-solver.js",
+      "bytes": 3664,
+      "sha256": "d9629d5411ac13c3a78ccfb2821262d2e9e87a45cf58a7018414998a4be1985f"
+    },
+    {
+      "path": "moonsec/src/deobf/utils/string-decoding.js",
+      "bytes": 2219,
+      "sha256": "2f9c1e7e316a539ca7fdf99fb1ac68ebb90498b420c8e1129df036c4774ff045"
+    },
+    {
+      "path": "moonsec/src/deobf/walkers/analyzer.js",
+      "bytes": 4830,
+      "sha256": "2e1b166259b1c8a373965c0b2253db1b4787504aa16978778432284528603cd6"
+    },
+    {
+      "path": "moonsec/src/deobf/walkers/renamer.js",
+      "bytes": 3399,
+      "sha256": "049d78000bcfeffbbc952e36e4bb64d798650215d5d9150da6fee924cd80e6a8"
+    },
+    {
+      "path": "moonsec/src/deobf/walkers/string-collector.js",
+      "bytes": 829,
+      "sha256": "02e957452e4f32d5f2c8d602f59aadfd970bd061e541b63440a21b23b56966fa"
+    },
+    {
+      "path": "moonsec_csharp/MoonsecDeobfuscator.csproj",
+      "bytes": 478,
+      "sha256": "84e24fcbddea61fd3aa1befa44140729fc979376801783d950c6e8a3881ac431"
+    },
+    {
+      "path": "moonsec_decompile.js",
+      "bytes": 7206,
+      "sha256": "64de7109f7b9f299a825121c15d706406276f267e775565da0e5439d51a63b56"
+    },
+    {
+      "path": "moonsec_js/bin/moonsec.js",
+      "bytes": 1531,
+      "sha256": "aee17d67acf6278b023ef518f37ee0ad98151c63824d21b0ff0dc7f3ce2f3457"
+    },
+    {
+      "path": "moonsec_js/bin/ms.js",
+      "bytes": 968,
+      "sha256": "2e67b8a083f0fb4c90f880f166711d743956a4effd1faeedc7def4c2a0ea3b62"
+    },
+    {
+      "path": "moonsec_js/cli.js",
+      "bytes": 1531,
+      "sha256": "aee17d67acf6278b023ef518f37ee0ad98151c63824d21b0ff0dc7f3ce2f3457"
+    },
+    {
+      "path": "moonsec_js/ms.js",
+      "bytes": 968,
+      "sha256": "2e67b8a083f0fb4c90f880f166711d743956a4effd1faeedc7def4c2a0ea3b62"
+    },
+    {
+      "path": "moonsec_js/package.json",
+      "bytes": 689,
+      "sha256": "acc876038dc62a6c611ce0838c54c893a990b87fcd00b489f1f68b7e6674125d"
+    },
+    {
+      "path": "moonsec_js/src/decompiler.js",
+      "bytes": 2231,
+      "sha256": "09d9fbdf8ea719cc66d938c9cfd7259da907061fb5113ec109b38284740de78f"
+    },
+    {
+      "path": "moonveil.js",
+      "bytes": 6217,
+      "sha256": "9f045fa5d39473ffb63ed79986b8854214a67a61e26addd8cda53fff8ae01bd3"
+    },
+    {
+      "path": "omni/dotnet.js",
+      "bytes": 2540,
+      "sha256": "2003d32cc137030af14d8292a4db6cb6e7c313da0912e7ce0e88fd8a5a690244"
+    },
+    {
+      "path": "omni/ib2_goto_decompile.js",
+      "bytes": 8983,
+      "sha256": "ebfef2674dcb1062059e4b2bb1e5cccbceb20eb637c0bd86b6d121ca25c11898"
+    },
+    {
+      "path": "omni/luac_decompile.js",
+      "bytes": 10818,
+      "sha256": "bc9e5f8337b11cd28983145c3f2c00f6a30aafed4d1fcb73129822e397c5e44a"
+    },
+    {
+      "path": "omni/luac_parser.js",
+      "bytes": 8018,
+      "sha256": "702f07c72ec76bcc29d4aba9baa7cf2b1fc798ba96b7adb350ee173fdab1107c"
+    },
+    {
+      "path": "omni/moonsec_decompile.js",
+      "bytes": 7206,
+      "sha256": "64de7109f7b9f299a825121c15d706406276f267e775565da0e5439d51a63b56"
+    },
+    {
+      "path": "omni_cli.js",
+      "bytes": 18613,
+      "sha256": "5bacbf11c632c5856acfa0733ed1f76ad29ad35b35e9e4c4dff1b9da81e632b1"
+    },
+    {
+      "path": "prometheus.js",
+      "bytes": 11901,
+      "sha256": "868f1a96a7e9d46bbd1ed1278a7c072029b1803215168085e4d06087551a8b65"
+    },
+    {
+      "path": "prometheus_antitamper.lua",
+      "bytes": 10326,
+      "sha256": "65302d988dbc7d7c61be6d2f78eafac14a03d9615b56615f696b198be9b1c0f2"
+    },
+    {
+      "path": "prostone_pdeobf.js",
+      "bytes": 2871,
+      "sha256": "7f2a953dcff51615d65981ebf8752571da500cb9d452f427357ad48f252bec5c"
+    },
+    {
+      "path": "psu.js",
+      "bytes": 4293,
+      "sha256": "a7cdac5792d34127a4c903cdfd959ef4e595a85b1ad817203859eac44dccf0cc"
+    }
+  ],
+  "excluded": [
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/envlog.luau",
+      "reason": "environment logging / process instrumentation / security helper; not bundled"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/obfuscators/luraph_v15/probes/_flip.py",
+      "reason": "diagnostic probe helper; not bundled"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/obfuscators/luraph_v15/probes/_probe.py",
+      "reason": "diagnostic probe helper; not bundled"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/obfuscators/luraph_v15/probes/_probe_all.py",
+      "reason": "diagnostic probe helper; not bundled"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v14.7-engine/obfuscators/luraph_v15/probes/_probe_inline.py",
+      "reason": "diagnostic probe helper; not bundled"
+    },
+    {
+      "path": "dailydeobf/DAILYDEOBF-Luraph/luraph-v15.1-engine/runtime/envlog.luau",
+      "reason": "environment logging / process instrumentation / security helper; not bundled"
+    },
+    {
+      "path": "luraph_v15_2/runtime/envlog.luau",
+      "reason": "environment logging / process instrumentation / security helper; not bundled"
+    },
+    {
+      "path": "omni/proc.js",
+      "reason": "environment logging / process instrumentation / security helper; not bundled"
+    },
+    {
+      "path": "omni/sanitize.js",
+      "reason": "environment logging / process instrumentation / security helper; not bundled"
+    },
+    {
+      "path": "omni/security.js",
+      "reason": "environment logging / process instrumentation / security helper; not bundled"
+    },
+    {
+      "path": "omni_envlogger.js",
+      "reason": "environment logging / process instrumentation / security helper; not bundled"
+    },
+    {
+      "path": "omni_proc.js",
+      "reason": "environment logging / process instrumentation / security helper; not bundled"
+    },
+    {
+      "path": "proc.js",
+      "reason": "environment logging / process instrumentation / security helper; not bundled"
+    },
+    {
+      "path": "sanitize.js",
+      "reason": "environment logging / process instrumentation / security helper; not bundled"
+    },
+    {
+      "path": "security.js",
+      "reason": "environment logging / process instrumentation / security helper; not bundled"
+    }
+  ]
+}

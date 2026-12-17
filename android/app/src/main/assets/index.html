@@ -464,7 +464,7 @@
   .bottom-nav {
     flex-shrink: 0;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     padding: 6px 8px max(8px, env(safe-area-inset-bottom));
     background: rgba(8, 12, 18, 0.94);
     backdrop-filter: blur(16px);
@@ -777,6 +777,41 @@
       </div>
     </section>
 
+    <!-- TAB: DEX DEOBFUSCATOR / INSPECTOR -->
+    <section id="tab-dex" class="tab-pane">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">DEX Deobfuscator</div>
+          <span class="badge accent">Rust Native</span>
+        </div>
+        <div style="font-size:12px;color:var(--text-muted);line-height:1.6;margin-bottom:12px;">
+          Analyze Android Dalvik bytecode (.dex) offline. Extract class descriptors, method names and string constants.
+          This does not reconstruct complete Java/Kotlin source code.
+        </div>
+        <input type="file" id="dexFileInput" accept=".dex,application/octet-stream" style="display:none" />
+        <div class="row wrap">
+          <button class="btn btn-primary" id="pickDexBtn" style="flex:1;">Select DEX File</button>
+          <span class="badge" id="dexFileBadge">No file selected</span>
+        </div>
+        <div class="row wrap" style="margin-top:10px;">
+          <button class="btn btn-ok" id="analyzeDexBtn" disabled style="flex:1;">Analyze DEX</button>
+          <span class="badge" id="dexStatus">Waiting</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Analysis Output</div>
+          <span class="badge accent" id="dexOutputSize">0 B</span>
+        </div>
+        <textarea class="input" id="dexOutput" readonly spellcheck="false"
+          placeholder="DEX analysis results will appear here..." style="min-height:280px;font-family:monospace;white-space:pre;overflow:auto;"></textarea>
+        <div class="row wrap" style="margin-top:10px;">
+          <button class="btn btn-sm" id="copyDexBtn" disabled>Copy Report</button>
+          <button class="btn btn-sm btn-primary" id="saveDexBtn" disabled>Save .txt</button>
+        </div>
+      </div>
+    </section>
+
     <!-- TAB 2: FILES VAULT + DEOBFUSCATOR -->
     <section id="tab-files" class="tab-pane">
       <div class="card">
@@ -1002,7 +1037,7 @@
       <div class="card">
         <div class="card-head">
           <div class="card-title" data-i18n="aboutApk">APK Information</div>
-          <span class="badge accent">v4.3.0</span>
+          <span class="badge accent">v4.4.0</span>
         </div>
         <div style="font-size:12px;color:var(--text-muted);line-height:1.6;">
           <div><b>App:</b> Scripting 404 — Obfuscator &amp; Deobfuscator</div>
@@ -1020,6 +1055,10 @@
     <button class="nav-btn active" data-tab="dashboard">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
       <span data-i18n="navDash">Dashboard</span>
+    </button>
+    <button class="nav-btn" data-tab="dex">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+      <span>DEX</span>
     </button>
     <button class="nav-btn" data-tab="files">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
@@ -1544,6 +1583,69 @@
     const u = document.getElementById('upResUrl').value;
     if (window.AndroidBridge) window.AndroidBridge.copyToClipboard(u);
     showToast('URL Copied');
+  });
+
+  // ===== DEX Deobfuscator / Inspector =====
+  let selectedDexFile = null;
+  let dexReport = '';
+  const dexInput = document.getElementById('dexFileInput');
+  const analyzeDexBtn = document.getElementById('analyzeDexBtn');
+  const dexOutput = document.getElementById('dexOutput');
+  document.getElementById('pickDexBtn').addEventListener('click', () => dexInput.click());
+  dexInput.addEventListener('change', () => {
+    selectedDexFile = dexInput.files && dexInput.files[0] ? dexInput.files[0] : null;
+    document.getElementById('dexFileBadge').textContent = selectedDexFile
+      ? selectedDexFile.name + ' • ' + fmtBytes(selectedDexFile.size) : 'No file selected';
+    analyzeDexBtn.disabled = !selectedDexFile;
+    document.getElementById('dexStatus').textContent = selectedDexFile ? 'Ready' : 'Waiting';
+    dexOutput.value = '';
+    dexReport = '';
+    document.getElementById('copyDexBtn').disabled = true;
+    document.getElementById('saveDexBtn').disabled = true;
+  });
+  analyzeDexBtn.addEventListener('click', async () => {
+    if (!selectedDexFile) return;
+    if (selectedDexFile.size > 64 * 1024 * 1024) return showToast('Maximum DEX size is 64 MB', 'err');
+    analyzeDexBtn.disabled = true;
+    document.getElementById('dexStatus').textContent = 'Reading...';
+    try {
+      const buffer = await selectedDexFile.arrayBuffer();
+      const bytes = new Uint8Array(buffer);
+      let binary = '';
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
+      }
+      const encoded = btoa(binary);
+      document.getElementById('dexStatus').textContent = 'Rust processing...';
+      const started = performance.now();
+      const result = await callNative('analyzeDexAsync', encoded);
+      if (result.error) throw new Error(result.error);
+      dexReport = result.result || '';
+      dexOutput.value = dexReport;
+      document.getElementById('dexOutputSize').textContent = fmtBytes(new Blob([dexReport]).size);
+      document.getElementById('dexStatus').textContent = 'Done • ' + ((performance.now() - started) / 1000).toFixed(2) + 's';
+      document.getElementById('copyDexBtn').disabled = !dexReport;
+      document.getElementById('saveDexBtn').disabled = !dexReport;
+      showToast('DEX analysis complete');
+    } catch (error) {
+      document.getElementById('dexStatus').textContent = 'Failed';
+      showToast(error.message || 'DEX analysis failed', 'err');
+    } finally {
+      analyzeDexBtn.disabled = !selectedDexFile;
+    }
+  });
+  document.getElementById('copyDexBtn').addEventListener('click', () => {
+    if (!dexReport) return;
+    if (window.AndroidBridge) window.AndroidBridge.copyToClipboard(dexReport);
+    else if (navigator.clipboard) navigator.clipboard.writeText(dexReport);
+    showToast('Report copied');
+  });
+  document.getElementById('saveDexBtn').addEventListener('click', () => {
+    if (!dexReport) return;
+    const base = selectedDexFile ? selectedDexFile.name.replace(/\.dex$/i, '') : 'dex-analysis';
+    if (window.AndroidBridge) window.AndroidBridge.saveTextFile(base + '-analysis.txt', dexReport);
+    else showToast('Save is available in the Android app', 'err');
   });
 
   // ===== Files Tab & Deobfuscator =====

@@ -166,6 +166,32 @@ class MainActivity : AppCompatActivity() {
         }
 
         @JavascriptInterface
+        fun analyzeDexAsync(callbackId: String, base64Data: String) {
+            executor.execute {
+                val json = JSONObject()
+                try {
+                    if (base64Data.length > 90_000_000) {
+                        json.put("error", "DEX file is too large (maximum approximately 64 MB).")
+                    } else {
+                        val raw = RustEngine.analyzeDex(base64Data)
+                        if (raw.startsWith("OK:")) {
+                            val result = raw.substring(3)
+                            json.put("result", result)
+                            json.put("size_bytes", result.toByteArray(Charsets.UTF_8).size)
+                        } else if (raw.startsWith("ERR:")) {
+                            json.put("error", raw.substring(4))
+                        } else {
+                            json.put("error", "Unexpected DEX engine response")
+                        }
+                    }
+                } catch (e: Throwable) {
+                    json.put("error", e.message ?: "DEX analysis failed")
+                }
+                deliverResult(callbackId, json)
+            }
+        }
+
+        @JavascriptInterface
         fun deobfuscateAsync(callbackId: String, source: String) {
             executor.execute {
                 val json = JSONObject()
@@ -447,6 +473,16 @@ class MainActivity : AppCompatActivity() {
                     res.put("error", "Upload failed: ${e.message}")
                 }
                 deliverResult(callbackId, res)
+            }
+        }
+
+        @JavascriptInterface
+        fun saveTextFile(filename: String, content: String) {
+            pendingSaveContent = content
+            val safeName = filename.substringAfterLast('/').ifBlank { "dex-analysis.txt" }
+                .let { if (it.lowercase().endsWith(".txt")) it else "$it.txt" }
+            runOnUiThread {
+                createFileLauncher.launch(safeName)
             }
         }
 

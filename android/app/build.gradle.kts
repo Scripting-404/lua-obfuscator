@@ -11,8 +11,8 @@ android {
         applicationId = "com.scripting404.obfuscator"
         minSdk = 24
         targetSdk = 34
-        versionCode = 1
-        versionName = "4.2.0"
+        versionCode = 2
+        versionName = "4.4.0"
 
         ndk {
             abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64")
